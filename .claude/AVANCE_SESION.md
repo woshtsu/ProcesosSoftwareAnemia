@@ -100,3 +100,14 @@ Archivo vivo para continuar el trabajo en un chat nuevo. Actualizarlo durante la
   2. Completar el guión técnico en el Anexo C (`<!-- GUION_VIDEO_UNIDAD_IV -->`).
   3. Exportar el informe a formato PDF y DOCX en `exportados/semana-15/`.
 
+
+## T-027 — Póster científico A1 (30/11/2026)
+
+- Rama `docs/s15-informe-unidad-iv`. El informe lo corrige otro chat en paralelo: este chat no toca `Informe_Unidad_IV_Anemia_Junin.md` ni sus exportados.
+- Encargo delegado a `agy`: `entregables/semana-15/poster/poster-anemia-junin.html` (+ `img/`, `render_poster.sh`, `generar_qr.py`, `TRAZABILIDAD_POSTER.md`) exportado a `exportados/semana-15/poster-anemia-junin.{pdf,png}`.
+- Formato tomado del póster de green-ai (aprobado por el docente), plantilla granate. Integrantes: Porras R., Auqui T., Huamani J.; video: enlace de Google Drive del Anexo B.
+- Observaciones del docente aplicadas al póster: datos que evidencian el problema (ENDES 2025 39,0 %; DIRESA 53,7 % de pérdida de seguimiento a 6 meses), citas ISO 690 numéricas con apellido paterno + inicial, Unidad IV (SCM en GitHub) e ingeniería inversa en Resultados.
+- `agy` failed: `read_file` was denied in headless mode, and on the retry the credits ran out (429). The work went to a `sonnet` subagent.
+- Verified by Claude: the PDF is 1 page of 594×841 mm; the 2384×3370 PNG has no overflow or empty gaps; the QR decodes with OpenCV to the Drive link of Annex B; no content from green-ai (only its format). Traceability of every figure in `entregables/semana-15/poster/TRAZABILIDAD_POSTER.md`.
+- Inconsistencies in the report found while building the poster (for the chat correcting it): 660 vs 690 tests (Table 21 vs 3.4.3 and conclusion 3); CMMI level 2 in PLAN, CM, VER (Table 36) vs ESTIM, PLAN, CM (conclusion 3); 7.1:1 contrast only in the conclusion.
+- **Next step:** when the final report is ready, re-check each figure in the poster against that version, re-export with `bash entregables/semana-15/poster/render_poster.sh` and verify again.
