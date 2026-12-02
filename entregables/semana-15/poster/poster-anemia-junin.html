@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><title>Póster Anemia Junín</title>
+<style>
+/* Lienzo 2384 x 3370 px; el PDF se escala a A1 (594 x 841 mm) */
+@page{size:2384px 3370px;margin:0}
+@media print{@page{size:594mm 841mm}html{zoom:.9418}}
+*{box-sizing:border-box;margin:0;padding:0}
+:root{--g:#7a2e2e;--g2:#5a1f24;--g3:#a44a4a;--claro:#f6e9e7;--borde:#e3c9c5;--tinta:#241618;--gris:#b9a9a7}
+html,body{width:2384px;height:3370px;overflow:hidden;background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{font-family:"Segoe UI",Arial,sans-serif;font-size:28px;line-height:1.26;color:var(--tinta);display:flex;flex-direction:column}
+b{color:var(--g2)}
+svg{display:block;width:100%;height:auto;font-family:"Segoe UI",Arial,sans-serif}
+header{height:320px;background:var(--g);color:#fff;padding:20px 56px 16px;display:grid;grid-template-columns:1fr 470px;gap:40px;flex:none}
+header h1{font-size:57px;line-height:1.08;font-weight:700}
+header .au{font-size:36px;font-style:italic;margin-top:4px}
+header .in{font-size:24px;font-style:italic;line-height:1.2}
+sup{font-size:.6em}
+.marca{display:flex;flex-direction:column;align-items:flex-end;justify-content:space-between}
+.proy{display:flex;align-items:center;gap:24px}
+.proy img{width:150px;height:150px;border:5px solid #fff;border-radius:44px;background:#fff}
+.proy div{font-size:62px;font-weight:800;line-height:1}
+.proy small{display:block;font-size:27px;font-weight:400;letter-spacing:3px;margin-top:10px}
+.uc{background:#fff;border-radius:12px;padding:10px 18px}
+.uc img{display:block;width:230px}
+main{flex:1;display:flex;flex-direction:column;justify-content:space-between;padding:18px 44px 24px;min-height:0}
+.fila{display:grid;gap:44px}
+.f1{grid-template-columns:1000px 1fr}
+.f3{grid-template-columns:1150px 1fr}
+section{display:flex;flex-direction:column;min-width:0}
+.barra{height:66px;background:var(--g);border-radius:33px;display:flex;align-items:center;color:#fff;margin-bottom:12px;flex:none}
+.barra i{width:82px;height:82px;border-radius:50%;background:#fff;border:7px solid var(--g);color:var(--g);font-style:normal;font-weight:800;font-size:46px;display:flex;align-items:center;justify-content:center;margin-right:26px;flex:none}
+.barra h2{font-size:42px;font-weight:500}
+p{margin-bottom:8px}
+ul{padding-left:32px}li{margin-bottom:2px}
+h3{font-size:30px;color:var(--g);line-height:1.18;margin-bottom:5px}
+.objetivo{border:4px solid var(--g);border-radius:34px;padding:10px 24px 8px}
+.objetivo h3{text-align:center}
+.fig{font-size:24px;font-weight:600;line-height:1.2;margin-top:3px}
+table{width:100%;border-collapse:collapse;font-size:25px;line-height:1.18}
+th{background:var(--g);color:#fff;font-weight:600;padding:4px 9px;text-align:left}
+td{padding:3px 9px;border-bottom:2px solid var(--borde);vertical-align:top}
+tr:nth-child(even) td{background:var(--claro)}
+.num td:not(:first-child),.num th:not(:first-child){text-align:center}
+.sel td{font-weight:700}
+.met{display:grid;grid-template-columns:690px 1fr;gap:22px;align-items:start}
+.bloque{border-top:4px solid var(--claro);padding-top:6px;margin-top:6px}
+.res{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px}
+.u{border:3px solid var(--borde);border-radius:20px;padding:9px 18px 11px;display:flex;flex-direction:column;gap:7px;min-width:0}
+.u h3{display:flex;align-items:center;gap:14px;margin:0}
+.u h3 i{background:var(--g);color:#fff;border-radius:50%;width:42px;height:42px;font-style:normal;display:flex;align-items:center;justify-content:center;font-size:26px;flex:none}
+.dos{display:grid;gap:22px;align-items:start}
+.nota{background:var(--claro);border-radius:12px;padding:6px 14px;font-size:25px;line-height:1.22}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:2px 0 4px}
+.kpi div{background:var(--claro);border-radius:14px;padding:5px 10px;font-size:23.5px;line-height:1.12}
+.kpi strong{display:block;font-size:34px;white-space:nowrap;color:var(--g2);line-height:1.15}
+.dato{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:4px 0 8px}
+.dato div{background:var(--g);color:#fff;border-radius:16px;padding:6px 12px;font-size:23.5px;line-height:1.12}
+.dato strong{display:block;font-size:42px;line-height:1.1;color:#fff}
+.caja{border:4px solid var(--g);border-radius:20px;padding:8px 16px 6px;background:var(--claro);margin-bottom:6px}
+.caja h3{margin-bottom:3px}
+/* barras HTML/CSS */
+.bar{display:grid;grid-template-columns:var(--lw,200px) 1fr 100px;align-items:center;gap:8px;font-size:24px;line-height:1.1;margin:3px 0}
+.bar .t{height:26px;background:var(--claro);border-radius:6px;position:relative}
+.bar .t i{display:block;height:100%;border-radius:6px;background:var(--g)}
+.bar .t i.c{background:var(--g3)}
+.bar .t i.k{background:var(--gris)}
+.bar span.v{font-weight:700;text-align:right}
+.leg{display:flex;gap:22px;font-size:23px;margin-bottom:2px}
+.leg s{display:inline-block;width:20px;height:20px;border-radius:4px;margin-right:8px;vertical-align:-3px;text-decoration:none}
+.flujo{display:flex;align-items:center;gap:6px;font-size:23px;font-weight:700;flex-wrap:nowrap}
+.flujo span{background:var(--g);color:#fff;border-radius:10px;padding:3px 10px;white-space:nowrap}
+.flujo em{font-style:normal;color:var(--g);font-size:26px}
+.refs{display:grid;grid-template-columns:1fr 225px;gap:14px;align-items:stretch}
+.refs ol{list-style:none;padding:0;font-size:23px;line-height:1.13}
+.refs li{padding-left:42px;text-indent:-42px;margin-bottom:3px;overflow-wrap:anywhere}
+.qr{background:var(--g);color:#fff;border-radius:22px;padding:14px;text-align:center;align-self:start}
+.qr img{width:100%;display:block;border-radius:8px}
+.qr div{font-size:28px;font-weight:700;margin-top:10px;line-height:1.2}
+.qr span{display:block;font-size:24px;font-weight:400;margin-top:4px}
+figure{margin:0;flex:none}
+.cap{height:220px;width:auto;border-radius:10px;border:3px solid var(--g);display:block}
+</style></head><body>
+
+<header>
+<div>
+<h1>Anemia Junín: sistema inteligente para la detección temprana y el seguimiento de la anemia infantil en zonas rurales de Junín</h1>
+<div class="au">Porras R.<sup>1</sup>, Auqui T.<sup>1</sup>, Huamani J.<sup>1</sup></div>
+<div class="in"><sup>1</sup> Universidad Continental, EAP Ingeniería de Sistemas e Informática · Procesos de Software (ASUC01702), NRC 30173<br>Docente: Ing. Jorge Alfredo Guevara Jimenez · Huancayo, 2026-20</div>
+</div>
+<div class="marca">
+<div class="proy"><img src="img/logo-anemia-junin.svg" alt="Logo Anemia Junín"><div>Anemia<br>Junín</div></div>
+<div class="uc"><img src="img/logo-uc.png" alt="Universidad Continental"></div>
+</div>
+</header>
+
+<main>
+<div class="fila f1">
+
+<section>
+<div class="barra"><i>1</i><h2>Introducción</h2></div>
+<p>En Junín, la <b>prevalencia de anemia es de 39,0&nbsp;% en niñas y niños de 6 a 35 meses</b> (ENDES 2025) [1]. El problema no es la falta de software, sino que un dosaje o control no se convierta en seguimiento oportuno. La línea base de la DIRESA Junín (HIS, 12 486 diagnósticos) lo cuantifica [2]:</p>
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:center;margin:4px 0 6px">
+<div>
+<div class="bar" style="--lw:150px"><span>A 1 mes</span><div class="t"><i style="width:67.1%"></i></div><span class="v">67,1&nbsp;%</span></div>
+<div class="bar" style="--lw:150px"><span>A 3 meses</span><div class="t"><i style="width:54.7%"></i></div><span class="v">54,7&nbsp;%</span></div>
+<div class="bar" style="--lw:150px"><span>A 6 meses</span><div class="t"><i style="width:46.3%"></i></div><span class="v">46,3&nbsp;%</span></div>
+<div class="fig">Fig. 1. Dosaje de control tras el diagnóstico (DIRESA, corte 30/06/2024).</div>
+</div>
+<div class="dato" style="grid-template-columns:1fr;margin:0;gap:6px">
+<div style="display:flex;align-items:center;gap:12px"><strong style="font-size:38px;min-width:150px">53,7&nbsp;%</strong>sin dosaje de cierre a 6 meses</div>
+<div style="display:flex;align-items:center;gap:12px"><strong style="font-size:38px;min-width:150px">17,9&nbsp;%</strong>sin ningún dosaje de control</div>
+<div style="display:flex;align-items:center;gap:12px"><strong style="font-size:38px;min-width:150px">29,5&nbsp;%</strong>con los tres controles</div>
+</div>
+</div>
+<p>Como antecedente, Westgard et al. diseñaron una herramienta mHealth para agentes comunitarios en Perú; es un protocolo, sin eficacia reportada [3]. Aquí se construyó <b>pmv_fastapi</b>: vigila controles y clasifica la hemoglobina con reglas referenciales; <b>no diagnostica ni prescribe</b>.</p>
+<div class="objetivo">
+<h3>Objetivo general</h3>
+<p>Aplicar la mejora continua en el proceso de software usado en una organización, incorporando las técnicas y actividades del ciclo de vida: AS-IS/TO-BE, arquitectura hexagonal, evaluación (GQM, FURPS+, OWASP, CMMI-DEV) y gestión de configuración en GitHub.</p>
+<ul>
+<li><b>Datos reales:</b> seis brechas (B1 a B6) con línea base.</li>
+<li><b>Honestidad:</b> sin piloto; datos sintéticos o seudonimizados.</li>
+</ul>
+</div>
+</section>
+
+<section>
+<div class="barra"><i>2</i><h2>Métodos y Materiales</h2></div>
+<h3>a) Herramientas, UML y arquitectura</h3>
+<div class="met">
+<div>
+<img src="img/c4-contenedores.png" alt="Diagrama C4 de contenedores del sistema" style="width:100%;display:block;border:2px solid var(--borde);border-radius:8px">
+<div class="fig">Fig. 2. C4 de contenedores (Incremento 1); la arquitectura hexagonal separa dominio, puertos y adaptadores [4].</div>
+</div>
+<div>
+<ul>
+<li><b>Software:</b> Python 3.11, FastAPI, SQLAlchemy y PWA.</li>
+<li><b>Datos:</b> SQLite, PostgreSQL, Supabase.</li>
+<li><b>Diseño:</b> UML, C4, hexagonal, OpenAPI.</li>
+<li><b>Operación:</b> Docker, Render, GitHub Actions.</li>
+<li><b>Pruebas:</b> pytest, Playwright, Ruff.</li>
+<li><b>Gestión:</b> Scrum + DevOps, GitFlow, SemVer [5].</li>
+<li><b>Apoyo IA:</b> asistente Claude, supervisado.</li>
+</ul>
+</div>
+</div>
+<div class="bloque">
+<h3>b) Resumen por unidades</h3>
+<table>
+<tr><th style="width:395px">Unidad según el sílabo</th><th style="width:410px">Trabajo realizado</th><th>Método / datos</th></tr>
+<tr><td><b>I</b> · Fundamentos de procesos</td><td>AS-IS/TO-BE, brechas B1 a B6, WBS</td><td>Dataset DIRESA; matriz ponderada</td></tr>
+<tr><td><b>II</b> · Implementación del proceso</td><td>Tailoring, hexagonal y PMV</td><td>Historias HU-01 a HU-05</td></tr>
+<tr><td><b>III</b> · Evolución de los procesos</td><td>Evaluación y plan de mejora</td><td>GQM, FURPS+, OWASP, CMMI-DEV</td></tr>
+<tr><td><b>IV</b> · Gestión de configuración</td><td>GitHub, CI/CD, PDCA, ing. inversa</td><td>RFC, GitFlow, SemVer; AST</td></tr>
+</table>
+</div>
+</section>
+</div>
+
+<section>
+<div class="barra"><i>3</i><h2>Resultados</h2></div>
+<div class="res">
+
+<div class="u">
+<h3><i>I</i>Fundamentos: brechas y modelo de proceso</h3>
+<div class="dos" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="leg"><span><s style="background:var(--g)"></s>Resuelta</span><span><s style="background:var(--g3)"></s>Parcial</span></div>
+<div class="bar" style="--lw:300px"><span>B1 Registro único</span><div class="t"><i style="width:100%"></i></div><span class="v">1,0</span></div>
+<div class="bar" style="--lw:300px"><span>B2 Agenda y avisos</span><div class="t"><i style="width:100%"></i></div><span class="v">1,0</span></div>
+<div class="bar" style="--lw:300px"><span>B3 Barreras</span><div class="t"><i style="width:100%"></i></div><span class="v">1,0</span></div>
+<div class="bar" style="--lw:300px"><span>B4 Visitas priorizadas</span><div class="t"><i style="width:100%"></i></div><span class="v">1,0</span></div>
+<div class="bar" style="--lw:300px"><span>B5 Riesgo de abandono</span><div class="t"></div><span class="v">0,0</span></div>
+<div class="bar" style="--lw:300px"><span>B6 Sin conexión</span><div class="t"><i class="c" style="width:50%"></i></div><span class="v">0,5</span></div>
+<div class="fig">Fig. 3. Brechas del AS-IS: <b>M3.1 = 4,5/6 = 75,0&nbsp;%</b>, medido en el entorno de pruebas.</div>
+</div>
+<div>
+<div class="bar" style="--lw:300px"><span>Iterativo-incremental + Scrum + DevOps</span><div class="t"><i style="width:95%"></i></div><span class="v">4,75</span></div>
+<div class="bar" style="--lw:300px"><span>Kanban + DevOps + DataOps</span><div class="t"><i class="k" style="width:77%"></i></div><span class="v">3,85</span></div>
+<div class="bar" style="--lw:300px"><span>Incremental + Espiral</span><div class="t"><i class="k" style="width:59%"></i></div><span class="v">2,95</span></div>
+<div class="fig">Fig. 4. Ciclo de vida híbrido con <i>tailoring</i> [6] (puntaje de 5).</div>
+
+</div>
+</div>
+<div class="nota"><b>Plan:</b> 6 incrementos y 133 puntos de historia (SP); <b>4 entregados (76 SP, 57,1&nbsp;%)</b>, con desviaciones de +2, +5, +4 y −10 días. El INC-5 (predicción) y el INC-6 (tablero) <b>no se construyeron</b>.</div>
+</div>
+
+<div class="u">
+<h3><i>II</i>Implementación y competencias</h3>
+<div class="dos" style="grid-template-columns:1fr 1fr;align-items:center">
+<table class="num">
+<tr><th>Incremento</th><th>Pruebas</th><th>E2E</th><th>Cob.</th></tr>
+<tr><td>Inc. 1 · <i>v1.0-PMV</i></td><td>73</td><td>4</td><td>99&nbsp;%</td></tr>
+<tr><td>Inc. 2 · <i>v2.0-Inc2</i></td><td>328</td><td>15</td><td>100&nbsp;%</td></tr>
+<tr><td>Inc. 3 · <i>v3.0-Inc3</i></td><td>499</td><td>24</td><td>99,7&nbsp;%</td></tr>
+<tr class="sel"><td>Inc. 4 · <i>v4.0-Inc4</i></td><td>660</td><td>28</td><td>99,79&nbsp;%</td></tr>
+</table>
+<div class="kpi" style="grid-template-columns:1fr 1fr;margin:0">
+<div><strong>0</strong>importaciones de terceros en el dominio</div>
+<div><strong>25</strong>pruebas de arquitectura</div>
+<div><strong>19/19</strong>escenarios con capturas</div>
+<div><strong>29</strong>rutas en OpenAPI</div>
+</div>
+</div>
+<table>
+<tr><th style="width:350px">Competencia del sílabo</th><th>Resultado (evidencia en el informe)</th></tr>
+<tr><td><b>Gestión de proyectos</b> (transversal)</td><td>WBS, 133 SP, hitos H0 a H7, desviaciones medidas y plan de mejora de 19 acciones</td></tr>
+<tr><td><b>Uso de herramientas modernas</b> (específica)</td><td>Git, GitHub Actions, pytest, Playwright, Docker, Render y Supabase</td></tr>
+</table>
+</div>
+
+<div class="u">
+<h3><i>III</i>Evolución: evaluación de calidad y capacidad</h3>
+<div class="dos" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="leg"><span><s style="background:var(--g)"></s>Solo medidos</span><span><s style="background:var(--gris)"></s>Conservador</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>F Funcional</span><div class="t" style="height:20px"><i style="width:100%;height:10px;border-radius:4px"></i><i class="k" style="width:100%;height:10px;border-radius:4px"></i></div><span class="v">100</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>U Usabilidad</span><div class="t" style="height:20px"><i style="width:82.7%;height:10px;border-radius:4px"></i><i class="k" style="width:72.4%;height:10px;border-radius:4px"></i></div><span class="v">82,7</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>R Confiabil.</span><div class="t" style="height:20px"><i style="width:84%;height:10px;border-radius:4px"></i><i class="k" style="width:72%;height:10px;border-radius:4px"></i></div><span class="v">84,0</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>P Rendim.</span><div class="t" style="height:20px"><i style="width:85%;height:10px;border-radius:4px"></i><i class="k" style="width:68%;height:10px;border-radius:4px"></i></div><span class="v">85,0</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>S Soport.</span><div class="t" style="height:20px"><i style="width:99%;height:10px;border-radius:4px"></i><i class="k" style="width:99%;height:10px;border-radius:4px"></i></div><span class="v">99,0</span></div>
+<div class="bar" style="--lw:150px;margin:1px 0"><span>+ Seguridad</span><div class="t" style="height:20px"><i style="width:66.8%;height:10px;border-radius:4px"></i><i class="k" style="width:44.5%;height:10px;border-radius:4px"></i></div><span class="v">66,8</span></div>
+<div class="fig">Fig. 5. Índice FURPS+ por factor (%): <b>87,67&nbsp;%</b> medido y <b>78,43&nbsp;%</b> conservador.</div>
+</div>
+<div>
+<div class="fig" style="margin:0 0 2px">Nivel de capacidad CMMI-DEV (0 a 3)</div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>ESTIM</span><div class="t" style="height:22px"><i class="c" style="width:33%"></i></div><span class="v">1</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>PLAN</span><div class="t" style="height:22px"><i style="width:67%"></i></div><span class="v">2</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>PQA</span><div class="t" style="height:22px"><i class="c" style="width:33%"></i></div><span class="v">1</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>CM</span><div class="t" style="height:22px"><i style="width:67%"></i></div><span class="v">2</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>VER</span><div class="t" style="height:22px"><i style="width:67%"></i></div><span class="v">2</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>VAL</span><div class="t" style="height:22px"><i class="c" style="width:33%"></i></div><span class="v">1</span></div>
+<div class="bar" style="--lw:110px;margin:2px 0"><span>CAR</span><div class="t" style="height:22px"><i class="c" style="width:33%"></i></div><span class="v">1</span></div>
+<div class="fig">Fig. 6. Nivel por área de práctica al 30/10/2026.</div>
+<div class="nota" style="margin-top:6px"><b>OWASP 2025:</b> 1 categoría mitigada, 7 parciales y 2 no mitigadas. <b>p95</b> de 1 100 ms con 50 usuarios: <b>no cumple</b> la meta de 800 ms.</div>
+</div>
+</div>
+<div class="nota"><b>GQM:</b> 3 metas y 6 métricas medidas con scripts en los cuatro incrementos. <b>Plan de mejora (CAR):</b> 19 acciones; al 30/10/2026 se cumplía 1 y ninguna tenía efecto medido.</div>
+</div>
+
+<div class="u">
+<h3><i>IV</i>SCM en GitHub e ingeniería inversa</h3>
+<div class="flujo"><span>RFC</span><em>›</em><span>Issue</span><em>›</em><span>Rama</span><em>›</em><span>PR</span><em>›</em><span>Tag</span><em>›</em><span>Release</span></div>
+<div class="kpi" style="grid-template-columns:repeat(4,1fr)">
+<div><strong>6</strong>releases hasta <i>v4.0.1</i></div>
+<div><strong>7</strong>RFC (#14 a #20); 6/6 evaluadas</div>
+<div><strong>12</strong>dominios PDCA (10 verificados)</div>
+<div><strong>9/9</strong>integraciones en <i>main</i> por PR</div>
+</div>
+<div class="dos" style="grid-template-columns:1fr 1fr">
+<div>
+<div class="leg"><span><s style="background:var(--gris)"></s>Antes</span><span><s style="background:var(--g)"></s>16/11</span></div>
+<div class="bar" style="--lw:270px;margin:1px 0"><span>Integraciones por PR</span><div class="t" style="height:20px"><i class="k" style="width:47%;height:10px;border-radius:4px"></i><i style="width:100%;height:10px;border-radius:4px"></i></div><span class="v">47→100</span></div>
+<div class="bar" style="--lw:270px;margin:1px 0"><span>Commits convencionales</span><div class="t" style="height:20px"><i class="k" style="width:22%;height:10px;border-radius:4px"></i><i style="width:87.5%;height:10px;border-radius:4px"></i></div><span class="v">22→88</span></div>
+<div class="fig">Fig. 7. SCM antes y después del PDCA (%) [7].</div>
+
+</div>
+<div>
+<div class="nota" style="margin-top:0"><b>Ruleset</b> <i>ownermerge</i> activo en <i>main</i> y <i>develop</i>; revisión de par verificada en las PR #36 y #37.</div>
+</div>
+</div>
+<div class="fig" style="margin:0"><b>Ingeniería inversa</b> de <i>pmv_fastapi/app</i> (análisis AST, sección 3.4.3.2):</div>
+<div class="kpi" style="grid-template-columns:repeat(5,1fr);margin:0">
+<div><strong>90</strong>archivos</div><div><strong>6 528</strong>líneas de código</div><div><strong>204</strong>clases</div><div><strong>500</strong>funciones y métodos</div><div><strong>12</strong>paquetes</div>
+</div>
+<div class="nota"><b>Complejidad</b> media 3,03 (máx. 17); <b>0 violaciones</b> de la regla hexagonal; 7 archivos de salida (JSON, CSV, DOT, SVG).</div>
+</div>
+
+</div>
+</section>
+
+<div class="fila f3">
+<section>
+<div class="barra"><i>4</i><h2>Discusión</h2></div>
+<h3>a) Comparación con antecedentes, por incremento</h3>
+<table>
+<tr><th style="width:310px">Incremento · antecedente</th><th style="width:340px">Similitud</th><th>Diferencia</th></tr>
+<tr><td><b>Inc. 1</b> · Westgard et al. [3]</td><td>Herramienta digital móvil para seguimiento infantil en Perú</td><td>Ellos: protocolo sin resultados de eficacia. Aquí: PWA con datos sintéticos, sin piloto</td></tr>
+<tr><td><b>Arquitectura</b> · Nunkesser [4]</td><td>Hexagonal para lógica de negocio no trivial</td><td>Él: apps móviles. Aquí: web y PWA; dominio con 0 importaciones de terceros</td></tr>
+<tr><td><b>Proceso</b> · Heeager y Nielsen [6]</td><td>Adapta prácticas ágiles y dirigidas por plan</td><td>Caso farmacéutico regulado; aquí el Product Owner fue simulado</td></tr>
+<tr><td><b>SCM</b> · Santos et al. [7]</td><td>Vigila la integración continua con indicadores</td><td>Ellos: 90 proyectos. Aquí: uno, con 7/7 ejecuciones verdes en <i>main</i></td></tr>
+</table>
+<div class="fig">Las magnitudes <b>no son comparables directamente</b>: difieren el contexto, los datos y la escala.</div>
+<div class="bloque">
+<h3>b) Cómo continuar el proyecto</h3>
+<ul style="display:grid;grid-template-columns:1fr 1fr;column-gap:34px">
+<li><b>1. Piloto:</b> microred, SUS y validación.</li>
+<li><b>2. Inc. 5:</b> riesgo de abandono (RFC #20).</li>
+<li><b>3. Seguridad:</b> RFC #18 y #19.</li>
+<li><b>4. SCM:</b> sin bypass, GHCR, <i>pre-commit</i>.</li>
+</ul>
+<div class="fig" style="margin-top:2px"><b>Ideas fuerza:</b> el sistema no diagnostica · datos declarados · medir antes de afirmar.</div>
+</div>
+<div style="margin-top:4px">
+<h3>c) Anemia Junín en funcionamiento: una captura por incremento</h3>
+<div style="display:flex;gap:16px;align-items:flex-start">
+<figure><img class="cap" src="img/inc1-seguimiento.png" alt="Captura real del seguimiento de niños del Incremento 1"></figure>
+<figure><img class="cap" src="img/inc3-visitas.png" alt="Captura real de las visitas domiciliarias priorizadas del Incremento 3"></figure>
+<figure><img class="cap" src="img/inc4-barreras.png" alt="Captura real de alertas y barreras críticas del Incremento 4"></figure>
+</div>
+<div class="fig">Fig. 9. Capturas reales con datos sintéticos: <b>Inc. 1</b> niños en seguimiento · <b>Inc. 3</b> visitas priorizadas · <b>Inc. 4</b> alertas y barreras críticas.</div>
+</div>
+</section>
+
+<div style="display:flex;flex-direction:column;justify-content:space-between;gap:8px;min-width:0">
+<section>
+<div class="barra"><i>5</i><h2>Conclusión</h2></div>
+<p style="font-size:30px;line-height:1.27">Anemia Junín entregó el <b>PMV y cuatro incrementos</b> hexagonales (hasta <i>v4.0.1</i>), con <b>660 pruebas, 28 E2E y 99,79&nbsp;% de cobertura</b>, y cerró <b>4,5 de 6 brechas</b> del AS-IS (M3.1&nbsp;=&nbsp;75,0&nbsp;%) en el entorno de pruebas. En GitHub: <b>100&nbsp;% de integraciones por PR</b>, 6 releases y PDCA de 12 dominios. <b>No hubo piloto en posta</b>, WhatsApp fue simulado y el INC-5 no se construyó.</p>
+</section>
+<section>
+<div class="barra"><i>6</i><h2>Referencias</h2></div>
+<div class="refs">
+<ol>
+<li>[1] INSTITUTO NACIONAL DE ESTADÍSTICA E INFORMÁTICA. <i>ENDES 2025: indicadores de resultados de los programas presupuestales</i> [en línea]. Lima: INEI, 2026 [consulta: 26 noviembre 2026]. Disponible en: https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf</li>
+<li>[2] DIRECCIÓN REGIONAL DE SALUD JUNÍN. <i>Niños menores de 36 meses con diagnóstico de anemia en la Región Junín</i> [conjunto de datos]. HIS, 12 486 diagnósticos, 2022-2024. Huancayo: DIRESA Junín, 2024.</li>
+<li>[3] WESTGARD, C. M., RIVADENEYRA, N. y MECHAEL, P. mHealth tool to improve community health agent performance for child development: study protocol for a cluster-randomised controlled trial in Peru. <i>BMJ Open</i>. 2019, vol. 9, n.° 11, art. e028361. DOI: 10.1136/bmjopen-2018-028361.</li>
+<li>[4] NUNKESSER, R. Using hexagonal architecture for mobile applications. En: <i>Proc. 17th Int. Conf. on Software Technologies (ICSOFT 2022)</i>. Setúbal: SCITEPRESS, 2022, pp. 113-120. DOI: 10.5220/0011075100003266.</li>
+<li>[5] SOMMERVILLE, I. <i>Software engineering</i>. 10.ª ed. Boston: Pearson, 2016.</li>
+<li>[6] HEEAGER, L. T. y NIELSEN, P. A. Meshing agile and plan-driven development in safety-critical software: a case study. <i>Empirical Software Engineering</i>. 2020, vol. 25, n.° 2, pp. 1035-1062. DOI: 10.1007/s10664-020-09804-z.</li>
+<li>[7] SANTOS, J., DA COSTA, D. A. y KULESZA, U. Investigating the impact of continuous integration practices on the productivity and quality of open-source projects. En: <i>Proc. ESEM '22</i>. Nueva York: ACM, 2022. DOI: 10.1145/3544902.3546244.</li>
+</ol>
+<div class="qr"><img src="img/qr-video.svg" alt="Código QR al video demostrativo"><div>Video demostrativo<span>Escanee el código QR</span></div></div>
+</div>
+</section>
+</div>
+</div>
+</main>
+</body></html>
