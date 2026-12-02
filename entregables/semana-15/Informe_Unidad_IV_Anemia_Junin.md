@@ -46,9 +46,10 @@ PERIODO ACADÉMICO: 2026-20
 
 ## ÍNDICE GENERAL
 
-- CONTROL DE CAMBIOS RESPECTO DE LA ENTREGA DE LA SEMANA 13
+- CONTROL DE CAMBIOS RESPECTO DE LA ENTREGA DE LA SEMANA 13 Y DE LA REVISIÓN DE LA SEMANA 15
 - RESUMEN EJECUTIVO / ABSTRACT
 - 1. INTRODUCCIÓN
+  - Problema y evidencia (datos que sustentan el proyecto)
   - 1.1 Antecedentes del Estado del Arte (7 Investigaciones de Bases de Datos)
   - 1.2 Diagnóstico del Problema Organizacional (Estado AS-IS y Justificación)
   - 1.3 Objetivos del Proyecto y de la Asignatura (Alineados al Sílabo)
@@ -78,7 +79,9 @@ PERIODO ACADÉMICO: 2026-20
   - 3.4 UNIDAD IV: Gestión de Configuración de Software (SCM)
     - 3.4.1 Administración del Cambio en GitHub (Issues, RFC y PRs con Code Review)
     - 3.4.2 Gestión de Versiones (GitFlow, Tags Semánticos y GitHub Releases)
-    - 3.4.3 Construcción del Sistema, Automatización CI/CD y Herramientas
+    - 3.4.3 Construcción del Sistema, Automatización CI/CD y Herramientas Modernas
+      - 3.4.3.1 Suite de despliegue en GitHub (CI/CD)
+      - 3.4.3.2 Ingeniería inversa del software (métricas, clases, funciones y dependencias)
     - 3.4.4 Mejora Continua del Proceso SCM (Ciclo PDCA)
     - 3.4.5 Aporte del VIII Congreso Internacional de Ingeniería y Arquitectura
 - 4. CONCLUSIONES
@@ -90,7 +93,8 @@ PERIODO ACADÉMICO: 2026-20
   - ANEXO C: GUIÓN TÉCNICO Y NARRATIVO DEL VIDEO DEMOSTRATIVO DEL SOFTWARE
   - ANEXO D: Cotejo de referencias
   - ANEXO E: Participación en el VIII Congreso Internacional de Ingeniería y Arquitectura
-  - ANEXO F: Informe de ingeniería inversa del software
+  - ANEXO F: Informe de ingeniería inversa del software (PDF completo)
+  - ANEXO G: Póster científico del proyecto
 
 ---
 
@@ -140,14 +144,23 @@ PERIODO ACADÉMICO: 2026-20
 - Tabla 42. Registro y evaluación de solicitudes de cambio (RFC #14 a #20) en GitHub Issues (S13, Laboratorio SCM, Tabla 1).
 - Tabla 43. Trazabilidad de ramas GitFlow y su ciclo de vida en el proyecto (S13, Laboratorio SCM, Tabla 2).
 - Tabla 44. Fichas de las releases publicadas en GitHub con notas y artefactos adjuntos (S13, Laboratorio SCM, Tabla 4).
-- Tabla 45. Matriz unificada de trazabilidad SCM (Cambio ➔ Issue ➔ Rama ➔ PR ➔ Tag ➔ Release / Artefacto) (S13, Laboratorio SCM, Tabla 5).
-- Tabla 46. Indicadores del proceso de gestión de la configuración (SCM) antes y después del PDCA (S13, Laboratorio SCM, Tabla 6; actualizado con T-026).
-- Tabla 47. Cuadro de aplicación del modelo PDCA al proceso de gestión de la configuración (12 dominios) (S13, Cuadro PDCA, Tabla 2; actualizado al 16/11/2026).
-- Tabla 48. Correspondencia entre las prácticas de la ponencia BIM (ANIN) y la gestión de configuración del proyecto.
-- Tabla 49. Matriz de vinculación de las ponencias con las unidades del sílabo (consigna S14).
-- Tabla 50. Guion técnico y narrativo del video de la Unidad IV.
-- Tabla 51. Cotejo de referencias: número, fuente, origen y secciones donde se cita.
-- Tabla 52. Métricas de tamaño y complejidad por capa de la arquitectura hexagonal (`pmv_fastapi/app`).
+- Tabla 45. *Workflows* de GitHub Actions del repositorio (`.github/workflows/`).
+- Tabla 46. Trabajos de `ci.yml`, su dependencia y su resultado.
+- Tabla 47. *Secrets* y credenciales que usan los *workflows* (sin valores).
+- Tabla 48. Componentes de la suite de GitHub, herramienta o archivo que los implementa y evidencia en este informe.
+- Tabla 49. Reportes generados por la ingeniería inversa y su equivalente en SciTools Understand (carpeta `entregables/semana-15/ingenieria_inversa/`).
+- Tabla 50. Líneas de código, clases, funciones y complejidad ciclomática por capa de la arquitectura hexagonal (`pmv_fastapi/app`).
+- Tabla 51. Métricas de clases por capa (204 clases).
+- Tabla 52. Las diez clases con más líneas (`metricas_clases.csv`).
+- Tabla 53. Las diez funciones y métodos de mayor complejidad ciclomática.
+- Tabla 54. Matriz de dependencias entre capas (número de sentencias `import`).
+- Tabla 55. Matriz unificada de trazabilidad SCM (Cambio ➔ Issue ➔ Rama ➔ PR ➔ Tag ➔ Release / Artefacto) (S13, Laboratorio SCM, Tabla 5).
+- Tabla 56. Indicadores del proceso de gestión de la configuración (SCM) antes y después del PDCA (S13, Laboratorio SCM, Tabla 6; actualizado con T-026).
+- Tabla 57. Cuadro de aplicación del modelo PDCA al proceso de gestión de la configuración (12 dominios) (S13, Cuadro PDCA, Tabla 2; actualizado al 16/11/2026).
+- Tabla 58. Correspondencia entre las prácticas de la ponencia BIM (ANIN) y la gestión de configuración del proyecto.
+- Tabla 59. Matriz de vinculación de las ponencias con las unidades del sílabo (consigna S14).
+- Tabla 60. Guion técnico y narrativo del video de la Unidad IV.
+- Tabla 61. Cotejo de referencias: número, fuente, origen y secciones donde se cita.
 
 ---
 
@@ -283,16 +296,19 @@ PERIODO ACADÉMICO: 2026-20
 - Figura 128. Publicación oficial de la versión `v4.0.1` en GitHub Releases incorporando notas de versión detalladas y el archivo adjunto `reportes-calidad-v4.0.1.zip`.
 - Figura 129. Captura obligatoria 5 de la guía de laboratorio: Pestaña Actions de GitHub mostrando la ejecución completa del pipeline con verificación verde (`Passed`) en todas las etapas de validación.
 - Figura 130. Ejecución exitosa del pipeline de CI sobre la PR #29 tras corregir observaciones de formato de Ruff, habilitando el merge limpio a `develop`.
-- Figura 131. Etiquetas semánticas del repositorio en GitHub: `v1.0-PMV`, `v1.5.0-inc2-avance`, `v2.0-Inc2`, `v3.0-Inc3`, `v4.0-Inc4` y `v4.0.1`.
-- Figura 132. Historial de *Pull Requests* cerradas en GitHub demostrando la integración continua mediante ramas de características.
-- Figura 133. Catálogo oficial de *GitHub Releases* documentando notas de versión y artefactos adjuntos.
-- Figura 134. Definición del pipeline automatizado de construcción y pruebas en `.github/workflows/ci.yml`.
-- Figura 135. Participación de un integrante del equipo en la transmisión del VIII Congreso Internacional de Ingeniería y Arquitectura.
-- Figura 136. Dependencias entre paquetes de `pmv_fastapi/app` recuperadas por ingeniería inversa.
+- Figura 131. Trabajos del pipeline en dos ejecuciones (`gh run view`, 14/11/2026): en la ejecución de la PR #13 `calidad-y-pruebas` e `imagen` pasan y `produccion` se omite por no ser `main`; en un *push* a `main` los dos primeros pasan y `produccion` falla en el paso «Verificar esquema sin modificar producción y solicitar despliegue» (`Process completed with exit code 1`).
+- Figura 132. Grafo de trabajos de una ejecución sobre `main` (GitHub Actions, run #50): `calidad-y-pruebas` (2 min 50 s) e `imagen` (22 s) en verde y `produccion` (11 s) en rojo, con la anotación `Process completed with exit code 1`.
+- Figura 133. Dependencias entre paquetes de `pmv_fastapi/app` recuperadas por ingeniería inversa (número de importaciones entre paquetes).
+- Figura 134. Etiquetas semánticas del repositorio en GitHub: `v1.0-PMV`, `v1.5.0-inc2-avance`, `v2.0-Inc2`, `v3.0-Inc3`, `v4.0-Inc4` y `v4.0.1`.
+- Figura 135. Historial de *Pull Requests* cerradas en GitHub demostrando la integración continua mediante ramas de características.
+- Figura 136. Catálogo oficial de *GitHub Releases* documentando notas de versión y artefactos adjuntos.
+- Figura 137. Definición del pipeline automatizado de construcción y pruebas en `.github/workflows/ci.yml`.
+- Figura 138. Participación de un integrante del equipo en la transmisión del VIII Congreso Internacional de Ingeniería y Arquitectura.
+- Figura 139. Póster científico A1 «Anemia Junín: sistema inteligente para la detección temprana y el seguimiento de la anemia infantil en zonas rurales de Junín» (Porras, Auqui y Huamani, 2026-20). Archivo: `exportados/semana-15/poster-anemia-junin.png`.
 
 ---
 
-## CONTROL DE CAMBIOS RESPECTO DE LA ENTREGA DE LA SEMANA 13
+## CONTROL DE CAMBIOS RESPECTO DE LA ENTREGA DE LA SEMANA 13 Y DE LA REVISIÓN DE LA SEMANA 15
 
 **Tabla 2.** Control de cambios respecto de la entrega de la semana 13 (Unidad IV).
 
@@ -313,47 +329,42 @@ PERIODO ACADÉMICO: 2026-20
 ## RESUMEN EJECUTIVO / ABSTRACT
 
 **Resumen:**
-El presente informe académico integrador consolida el diseño, adaptación, desarrollo, evaluación multidimensional y gestión de configuración de software del proyecto de asignatura **«Anemia Junín»** (versión evaluada `v4.0.1`), ejecutado en el noveno ciclo de la carrera de Ingeniería de Sistemas e Informática de la Universidad Continental (periodo 2026-20). El documento articula rigurosamente las cuatro unidades del sílabo: en la **Unidad I**, el diagnóstico del problema en zonas rurales de Junín mediante la línea base del extracto de la DIRESA (12 486 diagnósticos HIS), el modelado **AS-IS / TO-BE** con seis actores y la selección justificada de un ciclo de vida híbrido (iterativo-incremental, Scrum y DevOps); en la **Unidad II**, la categorización normativa de procesos (principales, soporte y gestión con matriz RAE y DoD), la estructuración de la **Arquitectura Hexagonal** en Python puro (`/app/domain/` sin dependencias de terceros, comprobado con 25 pruebas de arquitectura) y la entrega del Producto Mínimo Viable (`v1.0-PMV`); en la **Unidad III**, la evaluación sistemática mediante **GQM** (6 métricas, resolución del 75,0 % de brechas y 690 pruebas automáticas con 99,79 % de cobertura), la auditoría **FURPS+** (WCAG 2.1 AA con contraste 7,1:1 y seguridad OWASP Top 10:2025) y el diagnóstico de capacidad **CMMI-DEV** (Nivel 2 en 3 áreas y Nivel 1 en 4, con plan de mejora CAR de 19 acciones); y en la **Unidad IV**, la implementación exhaustiva de la **Gestión de Configuración de Software (SCM)** en GitHub, incorporando administración del cambio mediante RFCs (#14 a #20), protección de ramas con ruleset `ownermerge`, revisión de código por pares verificada formalmente (PR #36 y #37), disciplina **GitFlow** con saneamiento de ramas, construcción automatizada en CI/CD con filtro de rutas en GitHub Actions, versionamiento semántico (`v1.0-PMV` a `v4.0.1`) con releases y artefactos adjuntos, y mejora continua soportada en un cuadro **PDCA de 12 dominios** con trazabilidad unificada integral.
+**Problema y evidencia.** La ENDES 2025 estima que 39,0 % de las niñas y niños de 6 a 35 meses de Junín tiene anemia, y el extracto del HIS de la DIRESA Junín (12 486 diagnósticos, 2022 a 2024) muestra que el seguimiento se pierde después del diagnóstico: el dosaje de control baja de 67,1 % al mes a 54,7 % a los 3 meses y 46,3 % a los 6 meses, de modo que 53,7 % de los niños queda sin dosaje de cierre a los 6 meses, 17,9 % no tiene ningún dosaje de control y solo 29,5 % completa los tres controles (fuentes y tabla en la sección 1.2). El presente informe académico integrador consolida el diseño, adaptación, desarrollo, evaluación multidimensional y gestión de configuración de software del proyecto de asignatura **«Anemia Junín»** (versión evaluada `v4.0.1`), ejecutado en el noveno ciclo de la carrera de Ingeniería de Sistemas e Informática de la Universidad Continental (periodo 2026-20). El documento articula rigurosamente las cuatro unidades del sílabo: en la **Unidad I**, el diagnóstico del problema en zonas rurales de Junín mediante la línea base del extracto de la DIRESA (12 486 diagnósticos HIS), el modelado **AS-IS / TO-BE** con seis actores y la selección justificada de un ciclo de vida híbrido (iterativo-incremental, Scrum y DevOps); en la **Unidad II**, la categorización normativa de procesos (principales, soporte y gestión con matriz RAE y DoD), la estructuración de la **Arquitectura Hexagonal** en Python puro (`/app/domain/` sin dependencias de terceros, comprobado con 25 pruebas de arquitectura) y la entrega del Producto Mínimo Viable (`v1.0-PMV`); en la **Unidad III**, la evaluación sistemática mediante **GQM** (6 métricas, resolución del 75,0 % de brechas; 660 pruebas automáticas con 99,79 % de cobertura de líneas y ramas en `v4.0-Inc4`, y 690 pruebas con 99,46 % de líneas en `v4.0.1`), la auditoría **FURPS+** (accesibilidad WCAG 2.1 AA con 22 de 23 pares de texto sobre 4,5:1 y seguridad OWASP Top 10:2025 con 1 hallazgo alto y 6 medios, sin correcciones aplicadas aún) y el diagnóstico de capacidad **CMMI-DEV** (Nivel 2 en 3 áreas y Nivel 1 en 4, con plan de mejora CAR de 19 acciones); y en la **Unidad IV**, la implementación exhaustiva de la **Gestión de Configuración de Software (SCM)** en GitHub, incorporando administración del cambio mediante RFCs (#14 a #20), protección de ramas con ruleset `ownermerge`, revisión de código por pares verificada formalmente (PR #36 y #37), disciplina **GitFlow** con saneamiento de ramas, construcción automatizada en CI/CD con filtro de rutas en GitHub Actions (suite de despliegue documentada en 3.4.3.1), ingeniería inversa del código en el cuerpo del informe (90 archivos, 6 528 líneas de código, 204 clases, 500 funciones y métodos y 0 violaciones de la regla hexagonal, sección 3.4.3.2), versionamiento semántico (`v1.0-PMV` a `v4.0.1`) con releases y artefactos adjuntos, y mejora continua soportada en un cuadro **PDCA de 12 dominios** con trazabilidad unificada integral.
 
 **Abstract:**
-This comprehensive academic report consolidates the design, tailoring, development, multidimensional evaluation, and software configuration management of the course project **"Anemia Junín"** (evaluated version `v4.0.1`), conducted in the 9th semester of Systems and Information Engineering at Universidad Continental (term 2026-20). The document strictly organizes the four syllabus units: in **Unit I**, organizational problem diagnosis in rural Junín using a baseline from the DIRESA dataset (12,486 HIS records), **AS-IS / TO-BE** process modeling across six operational actors, and the multi-criteria selection of a hybrid lifecycle model (iterative-incremental, Scrum, and DevOps); in **Unit II**, normative process categorization (primary, support, and management processes under RAE matrix and Definition of Done), the implementation of **Hexagonal Architecture** in pure Python (`/app/domain/` with zero third-party dependencies, validated by 25 architecture tests), and the delivery of the Minimum Viable Product (`v1.0-PMV`); in **Unit III**, systematic evaluation through **GQM** (6 metrics, 75.0% operational gap resolution, and 690 automated tests with 99.79% code coverage), **FURPS+** audit (WCAG 2.1 AA accessibility with 7.1:1 contrast and OWASP Top 10:2025 security compliance), and **CMMI-DEV** process capability appraisal (Level 2 in 3 practice areas, Level 1 in 4, with a 19-action CAR improvement plan); and in **Unit IV**, rigorous **Software Configuration Management (SCM)** execution on GitHub, featuring change control via RFCs (#14 to #20), branch protection rulesets (`ownermerge`), peer code reviews formally verified in PRs #36 and #37, **GitFlow** branching strategy with branch hygiene, automated CI/CD pipelines with path filtering in GitHub Actions, Semantic Versioning (`v1.0-PMV` to `v4.0.1`) with GitHub Releases and packaged artifacts, and continuous process improvement structured across a **12-domain PDCA cycle** ensuring full end-to-end traceability.
+**Problem and evidence.** ENDES 2025 estimates that 39.0% of children aged 6 to 35 months in Junín have anemia, and the DIRESA Junín HIS extract (12,486 diagnoses, 2022 to 2024) shows that follow-up is lost after diagnosis: control hemoglobin testing falls from 67.1% at one month to 54.7% at three months and 46.3% at six months, so 53.7% of children have no closing test at six months, 17.9% have no control test at all and only 29.5% complete the three controls (sources and table in section 1.2). This comprehensive academic report consolidates the design, tailoring, development, multidimensional evaluation, and software configuration management of the course project **"Anemia Junín"** (evaluated version `v4.0.1`), conducted in the 9th semester of Systems and Information Engineering at Universidad Continental (term 2026-20). The document strictly organizes the four syllabus units: in **Unit I**, organizational problem diagnosis in rural Junín using a baseline from the DIRESA dataset (12,486 HIS records), **AS-IS / TO-BE** process modeling across six operational actors, and the multi-criteria selection of a hybrid lifecycle model (iterative-incremental, Scrum, and DevOps); in **Unit II**, normative process categorization (primary, support, and management processes under RAE matrix and Definition of Done), the implementation of **Hexagonal Architecture** in pure Python (`/app/domain/` with zero third-party dependencies, validated by 25 architecture tests), and the delivery of the Minimum Viable Product (`v1.0-PMV`); in **Unit III**, systematic evaluation through **GQM** (6 metrics, 75.0% operational gap resolution; 660 automated tests with 99.79% line-and-branch coverage in `v4.0-Inc4`, and 690 tests with 99.46% line coverage in `v4.0.1`), **FURPS+** audit (WCAG 2.1 AA accessibility with 22 of 23 text color pairs above 4.5:1, and OWASP Top 10:2025 security review with 1 high and 6 medium findings, none fixed yet), and **CMMI-DEV** process capability appraisal (Level 2 in 3 practice areas, Level 1 in 4, with a 19-action CAR improvement plan); and in **Unit IV**, rigorous **Software Configuration Management (SCM)** execution on GitHub, featuring change control via RFCs (#14 to #20), branch protection rulesets (`ownermerge`), peer code reviews formally verified in PRs #36 and #37, **GitFlow** branching strategy with branch hygiene, automated CI/CD pipelines with path filtering in GitHub Actions (deployment suite documented in 3.4.3.1), reverse engineering of the code inside the report body (90 files, 6,528 lines of code, 204 classes, 500 functions and methods, 0 hexagonal-rule violations, section 3.4.3.2), Semantic Versioning (`v1.0-PMV` to `v4.0.1`) with GitHub Releases and packaged artifacts, and continuous process improvement structured across a **12-domain PDCA cycle** ensuring full end-to-end traceability.
 
 ---
 
 
 ## 1. INTRODUCCIÓN
 
+**Problema y evidencia.** En Junín, la ENDES 2025 estimó en 39,0 % la prevalencia de anemia en niñas y niños de 6 a 35 meses. El extracto del HIS de la DIRESA Junín, con 12 486 diagnósticos de anemia en menores de 36 meses (14/01/2022 al 21/06/2024), muestra que el problema no termina en el diagnóstico sino en la pérdida del seguimiento: el dosaje de control es de 67,1 % al mes, 54,7 % a los 3 meses y 46,3 % a los 6 meses; 53,7 % de los niños (6 703 de 12 486) queda sin dosaje de cierre a los 6 meses, 17,9 % (2 237) no tiene ningún dosaje de control y solo 29,5 % (3 682) completa los tres controles. Estas cifras sustentan el proyecto como problema de investigación aplicada y se desarrollan, con sus fuentes, en la sección 1.2 (Tabla 4 y Figura 1); la ENDES 2025 se cita en el apartado «Contexto y evolución del proyecto» de la sección 1.1.
+
 ### 1.1 Antecedentes del Estado del Arte (7 Investigaciones de Bases de Datos)
 
 Para fundamentar técnicamente la intervención de ingeniería de software, se realizó una revisión sistemática de la literatura en bases de datos científicas internacionales de alto impacto (Scopus, Springer, ScienceDirect, IEEE Xplore, Redalyc, ACM Digital Library y PubMed), identificando 7 investigaciones clave del estado del arte que respaldan las decisiones metodológicas, arquitectónicas y de evaluación del proyecto:
 
-1. **Scopus (editor SCITEPRESS) — Arquitectura Hexagonal y Desacoplamiento:**
-   Nunkesser, R. (2022). *Using Hexagonal Architecture for Mobile Applications*. Proceedings of the 17th International Conference on Software Technologies (ICSOFT 2022), 113-120. SCITEPRESS [1]. DOI: https://doi.org/10.5220/0011075100003266
-   El autor investiga una arquitectura global adecuada para aplicaciones móviles complejas y propone la arquitectura hexagonal como base estructural. Compara los patrones MVX, las arquitecturas propias de móviles y las arquitecturas generales, analizando los retos de aplicarla en plataformas modernas. Concluye que la arquitectura hexagonal es altamente recomendable para aplicaciones con lógica de negocio no trivial, debido a su flexibilidad, extensibilidad y menor dependencia de los marcos de trabajo (*frameworks*). *Aporte a este proyecto:* respalda técnicamente el desacoplamiento estricto del dominio clínico de la anemia respecto de los adaptadores de interfaz web y de infraestructura persistente en FastAPI y la PWA.
+1. **Scopus (editor SCITEPRESS) — Arquitectura hexagonal y desacoplamiento.**
+   Nunkesser [1] investiga una arquitectura global adecuada para aplicaciones móviles complejas y propone la arquitectura hexagonal como base estructural. Compara los patrones MVX, las arquitecturas propias de móviles y las arquitecturas generales, analizando los retos de aplicarla en plataformas modernas. Concluye que la arquitectura hexagonal es altamente recomendable para aplicaciones con lógica de negocio no trivial, debido a su flexibilidad, extensibilidad y menor dependencia de los marcos de trabajo (*frameworks*). *Aporte a este proyecto:* respalda técnicamente el desacoplamiento estricto del dominio clínico de la anemia respecto de los adaptadores de interfaz web y de infraestructura persistente en FastAPI y la PWA.
 
-2. **Springer — Adaptación de Procesos y Modelos Híbridos:**
-   Heeager, L. T. y Nielsen, P. A. (2020). Meshing agile and plan-driven development in safety-critical software: a case study. *Empirical Software Engineering, 25*(2), 1035-1062 [2]. DOI: https://doi.org/10.1007/s10664-020-09804-z
-   Los autores analizan la combinación de prácticas ágiles y dirigidas por plan en contextos de software crítico mediante un estudio de caso en una organización farmacéutica que integró Scrum dentro de un marco regulado. Evalúan cuatro dimensiones clave: documentación, requisitos, ciclo de vida y pruebas. Su resultado demuestra que el contexto crítico exige adaptar formalmente las prácticas ágiles para asegurar la trazabilidad y la conformidad regulatoria. *Aporte a este proyecto:* justifica la sastrería (*tailoring*) de Scrum combinada con prácticas dirigidas por plan, controles de ingeniería y documentación rigurosa en el sistema de salud infantil.
+2. **Springer — Adaptación de procesos y modelos híbridos.**
+   Heeager y Nielsen [2] analizan la combinación de prácticas ágiles y dirigidas por plan en contextos de software crítico mediante un estudio de caso en una organización farmacéutica que integró Scrum dentro de un marco regulado. Evalúan cuatro dimensiones clave: documentación, requisitos, ciclo de vida y pruebas. Su resultado demuestra que el contexto crítico exige adaptar formalmente las prácticas ágiles para asegurar la trazabilidad y la conformidad regulatoria. *Aporte a este proyecto:* justifica la sastrería (*tailoring*) de Scrum combinada con prácticas dirigidas por plan, controles de ingeniería y documentación rigurosa en el sistema de salud infantil.
 
-3. **ScienceDirect — Evaluación GQM de Arquitecturas:**
-   Chaabane, M., Bouassida Rodriguez, I., Colomo-Palacios, R., Gaaloul, W. y Jmaiel, M. (2019). A modeling approach for Systems-of-Systems by adapting ISO/IEC/IEEE 42010 Standard evaluated by Goal-Question-Metric. *Science of Computer Programming, 184*, Artículo 102305 [3]. DOI: https://doi.org/10.1016/j.scico.2019.102305
-   Proponen un enfoque de modelado de arquitecturas adaptando el estándar ISO/IEC/IEEE 42010 y evaluándolo formalmente mediante el paradigma Goal-Question-Metric (GQM) y grupos focales en entornos complejos. Validan cuantitativamente las reglas de diseño arquitectónico. *Aporte a este proyecto:* proporciona un precedente metodológico de la aplicación de GQM para evaluar cuantitativamente la arquitectura de software y el cumplimiento de metas de desacoplamiento, pruebas y entrega de valor.
+3. **ScienceDirect — Evaluación GQM de arquitecturas.**
+   Chaabane et al. [3] proponen un enfoque de modelado de arquitecturas que adapta el estándar ISO/IEC/IEEE 42010 y lo evalúan formalmente mediante el paradigma Goal-Question-Metric (GQM) y grupos focales en entornos complejos. Validan cuantitativamente las reglas de diseño arquitectónico. *Aporte a este proyecto:* proporciona un precedente metodológico de la aplicación de GQM para evaluar cuantitativamente la arquitectura de software y el cumplimiento de metas de desacoplamiento, pruebas y entrega de valor.
 
-4. **IEEE Xplore — Seguridad Automatizada en CI/CD:**
-   Marandi, M., Bertia, A. y Silas, S. (2023). Implementing and automating security scanning to a DevSecOps CI/CD pipeline. *2023 World Conference on Communication & Computing (WCONF)*, 1-6. IEEE [4]. DOI: https://doi.org/10.1109/WCONF58270.2023.10235015
-   Analizan los riesgos de seguridad emergentes en despliegues basados en contenedores dentro de pipelines CI/CD modernos. Diseñan e implementan un método automatizado que integra escaneos SAST y DAST en repositorios de GitHub con paneles de control y remediación rápida de vulnerabilidades, reduciendo drásticamente el tiempo medio de detección. *Aporte a este proyecto:* sustenta la incorporación de controles estáticos y dinámicos de seguridad alineados con OWASP Top 10 dentro del flujo de integración continua de GitHub Actions.
+4. **IEEE Xplore — Seguridad automatizada en CI/CD.**
+   Marandi et al. [4] analizan los riesgos de seguridad emergentes en despliegues basados en contenedores dentro de pipelines CI/CD modernos. Diseñan e implementan un método automatizado que integra escaneos SAST y DAST en repositorios de GitHub con paneles de control y remediación rápida de vulnerabilidades, reduciendo drásticamente el tiempo medio de detección. *Aporte a este proyecto:* sustenta la incorporación de controles estáticos y dinámicos de seguridad alineados con OWASP Top 10 dentro del flujo de integración continua de GitHub Actions (hoy ausentes del CI del proyecto, hallazgo H-7 de la sección 3.3.2).
 
-5. **Redalyc — Evaluación de Madurez CMMI-DEV en Pymes:**
-   Cuadros López, Á. J., Galindres, C. y Ruiz, P. (2016). Modelo de evaluación de madurez en gestión de proyectos para pymes del subsector desarrollo de software. *AD-minister, (29)*, 147-162 [5]. DOI: https://doi.org/10.17230/ad-minister.29.7
-   Diseñan un modelo de evaluación de madurez de procesos de proyectos para pequeñas y medianas empresas de desarrollo de software fundamentado en CMMI-DEV y el método SCAMPI, definiendo escalas cuantitativas de satisfacción y criterios de expertos. Demostraron que organizaciones medianas pueden evaluar rigurosamente sus áreas de proceso alcanzando altos niveles de cumplimiento operativo aún sin certificación formal de nivel superior. *Aporte a este proyecto:* fundamenta la autoevaluación continua del proceso mediante la representación por áreas de capacidad CMMI-DEV adaptada a la escala del equipo.
+5. **Redalyc — Evaluación de madurez CMMI-DEV en pymes.**
+   Cuadros, Galindres y Ruiz [5] diseñan un modelo de evaluación de madurez de procesos de proyectos para pequeñas y medianas empresas de desarrollo de software, fundamentado en CMMI-DEV y el método SCAMPI, y definen escalas cuantitativas de satisfacción y criterios de expertos. Demuestran que organizaciones medianas pueden evaluar rigurosamente sus áreas de proceso alcanzando altos niveles de cumplimiento operativo aun sin certificación formal de nivel superior. *Aporte a este proyecto:* fundamenta la autoevaluación continua del proceso mediante la representación por áreas de capacidad CMMI-DEV adaptada a la escala del equipo.
 
-6. **ACM Digital Library — Integración Continua y Calidad de Pipelines:**
-   Santos, J., da Costa, D. A. y Kulesza, U. (2022). Investigating the impact of continuous integration practices on the productivity and quality of open-source projects. En *Proceedings of the 16th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM '22)*. ACM [6]. DOI: https://doi.org/10.1145/3544902.3546244
-   Investigan el impacto empírico de las subprácticas de Integración Continua (frecuencia de builds, salud de pipelines, tiempo de reparación de fallos) sobre la calidad del software en 90 proyectos de GitHub durante dos años. Demuestran mediante modelos de regresión que la estabilidad del build y el monitoreo activo de la integración reducen significativamente la densidad de defectos en producción. *Aporte a este proyecto:* respalda la medición de indicadores de salud del pipeline en GitHub Actions como métrica objetiva de calidad del proceso de construcción.
+6. **ACM Digital Library — Integración continua y calidad de pipelines.**
+   Santos, Da Costa y Kulesza [6] investigan el impacto empírico de las subprácticas de integración continua (frecuencia de builds, salud de pipelines, tiempo de reparación de fallos) sobre la calidad del software en 90 proyectos de GitHub durante dos años. Demuestran mediante modelos de regresión que la estabilidad del build y el monitoreo activo de la integración reducen significativamente la densidad de defectos en producción. *Aporte a este proyecto:* respalda la medición de indicadores de salud del pipeline en GitHub Actions como métrica objetiva de calidad del proceso de construcción.
 
-7. **PubMed — mHealth y Seguimiento Comunitario de Anemia en Perú:**
-   Westgard, C. M., Rivadeneyra, N. y Mechael, P. (2019). mHealth tool to improve community health agent performance for child development: study protocol for a cluster-randomised controlled trial in Peru. *BMJ Open, 9*(11), Artículo e028361 [7]. DOI: https://doi.org/10.1136/bmjopen-2018-028361
-   El estudio diseña un ensayo aleatorizado por conglomerados en Loreto (Perú) para evaluar el impacto de CHEST, una herramienta mHealth en tabletas para agentes comunitarios de salud en visitas domiciliarias sobre el desarrollo y la nutrición infantil (incluyendo prevalencia de anemia). Como salvedad metodológica relevante, se precisa que la publicación corresponde a un protocolo de ensayo clínico y evaluación de procesos, por lo que establece el marco de diseño operativo y trazabilidad sin reportar aún conclusiones definitivas de eficacia clínica. *Aporte a este proyecto:* constituye un antecedente nacional directo sobre el uso de herramientas digitales móviles y visitas domiciliarias para el seguimiento de la anemia infantil en el sistema de salud peruano.
+7. **PubMed — mHealth y seguimiento comunitario de anemia en Perú.**
+   Westgard, Rivadeneyra y Mechael [7] diseñan un ensayo aleatorizado por conglomerados en Loreto (Perú) para evaluar el impacto de CHEST, una herramienta mHealth en tabletas para agentes comunitarios de salud en visitas domiciliarias sobre el desarrollo y la nutrición infantil (incluida la prevalencia de anemia). Como salvedad metodológica relevante, la publicación corresponde a un protocolo de ensayo clínico y evaluación de procesos, por lo que establece el marco de diseño operativo y trazabilidad sin reportar aún conclusiones definitivas de eficacia clínica. *Aporte a este proyecto:* constituye un antecedente nacional directo sobre el uso de herramientas digitales móviles y visitas domiciliarias para el seguimiento de la anemia infantil en el sistema de salud peruano.
 
 **Contexto y evolución del proyecto.** En el ámbito regional de Junín, la anemia infantil constituye un desafío prioritario de salud pública: la ENDES 2025 estimó en 39,0 % la prevalencia de anemia en niñas y niños de 6 a 35 meses de la región [8] (cifra epidemiológica contextual, no atribuible al software). La NTS N.° 213-MINSA/DGIESP-2024 (aprobada por RM N.° 251-2024-MINSA y modificada por RM N.° 429-2024-MINSA) [9] regula estrictamente el tamizaje, esquema de suplementación y controles periódicos de hemoglobina, cuya ejecución en las postas rurales se ve obstaculizada por registros manuales redundantes en papel y demoras en la digitación al sistema HIS.
 
@@ -809,7 +820,7 @@ Dos diferencias respecto de la plantilla: se usa SQLAlchemy y no JPA, y no hay R
 
 **Figura 12.** Las 25 pruebas de arquitectura (`tests/arquitectura`) validan la regla de dependencia en cada ejecución del CI: todas aprobadas.
 
-Tres hallazgos honestos de la auditoría: (1) la conformidad **ultra estricta** de M1.2 es 80 % porque `application/servicio_sesion.py` implementa el puerto `ProveedorIdentidad` dentro de la capa de aplicación (adenda S9, sección 7); (2) `autenticacion.py` (94 %) y `supabase_auth.py` (97 %) explican por qué la cobertura bajó de 100 % a 99,79 %; (3) el diagrama C4 de componentes del repositorio describe solo el Incremento 1 y no se actualizó.
+Tres hallazgos de la auditoría: (1) la conformidad **ultra estricta** de M1.2 es 80 % porque `application/servicio_sesion.py` implementa el puerto `ProveedorIdentidad` dentro de la capa de aplicación (adenda S9, sección 7); (2) `autenticacion.py` (94 %) y `supabase_auth.py` (97 %) explican por qué la cobertura bajó de 100 % a 99,79 %; (3) el diagrama C4 de componentes del repositorio describe solo el Incremento 1 y no se actualizó.
 
 ---
 
@@ -855,6 +866,8 @@ El PMV entregó el valor comprometido (registro único y clasificación probada 
 | Inc. 2 | `v2.0-Inc2` | HIST-2.1 a HIST-2.4 | 328 | 15 | 100 % |
 | Inc. 3 | `v3.0-Inc3` | HIST-3.1 a HIST-3.4, VIS-3.5 | 499 | 24 | 99,70 % |
 | Inc. 4 | `v4.0-Inc4` | HIST-4.1 a HIST-4.4 | 660 | 28 | 99,79 % |
+
+**Versión a la que corresponde cada cifra de pruebas.** Las 660 pruebas y el 99,79 % (cobertura de líneas y ramas; 99,88 % solo de líneas) son de `v4.0-Inc4`, medidas el 30/10/2026 en S10 (`entregables/semana-10/Entregable_Semana10_Anemia_Junin.md`). El hotfix de rendimiento `v4.0.1` (PR #22, 09/11/2026) agregó 30 pruebas unitarias y de integración: la suite unitaria, de integración y de arquitectura pasó a 690 con 99,46 % de cobertura de líneas, según el artefacto `reportes-calidad-v4.0.1.zip` de la release (`entregables/semana-13/laboratorio-scm/Informe_SCM_Lab13.html`, Figura 42 y Tabla 4). Ese reporte no cuenta las pruebas E2E. Las dos coberturas no son comparables entre sí porque miden cosas distintas (líneas y ramas frente a solo líneas).
 
 ---
 
@@ -2502,13 +2515,13 @@ El Comité de Control de Cambios (CCB), liderado por el Ingeniero de Proceso (Po
 
 **Figura 121.** Captura obligatoria 1 de la guía de laboratorio: Solicitud de Cambio RFC #18 registrada en GitHub Issues con etiquetas de clasificación, análisis de impacto y criterios de aceptación.
 
-**Reglas de Protección de Ramas (Branch Protection Rules).** Para garantizar que ningún cambio ingrese a la línea base sin verificación previa, el propietario del repositorio configuró y activó el ruleset `ownermerge` protegiendo las ramas `main` y `develop` (`refs/heads/main` y `refs/heads/develop`):
+**Reglas de Protección de Ramas (Branch Protection Rules).** Para garantizar que ningún cambio ingrese a la línea base sin verificación previa, el propietario del repositorio configuró y activó el 14/11/2026 el ruleset `ownermerge` (`enforcement: active`) sobre la rama por defecto `main` y sobre `refs/heads/develop`, con tres reglas (`deletion`, `non_fast_forward` y `pull_request`), según la salida de la API de GitHub archivada en `entregables/semana-13/laboratorio-scm/evidencias/salidas_cli.json`:
 - `Restrict deletions`: activado (impide el borrado accidental de las ramas principales).
 - `Block force pushes`: activado (bloquea `git push --force` para preservar la historia inmutable).
 - `Require a pull request before merging`: activado, exigiendo al menos 1 aprobación obligatoria de un revisor (`Required approvals: 1`).
-- `Dismiss stale pull request approvals when new commits are pushed`: activado (invalida aprobaciones si se suben commits posteriores).
-- `Require status checks to pass`: activado, exigiendo que el trabajo de `calidad` en GitHub Actions esté en verde antes del merge.
-- `Bypass list`: restringido únicamente al rol administrador para contingencias técnicas excepcionales y justificadas.
+- `Dismiss stale pull request approvals when new commits are pushed`: **no activado** (`dismiss_stale_reviews_on_push: false` en la API de GitHub).
+- `Require status checks to pass`: **no configurado** en el ruleset. El CI se ejecuta en cada PR, pero informa y no bloquea la fusión; exigir el trabajo `calidad-y-pruebas` es una acción pendiente del propietario del repositorio (Lab. SCM, S13).
+- `Bypass list`: restringida al rol *Repository admin* (`bypass_mode: always`), para contingencias técnicas justificadas.
 
 ![Captura obligatoria 2: Ruleset ownermerge activo en GitHub Settings.](../semana-13/laboratorio-scm/evidencias/web_a2_settings_rulesets.png)
 
@@ -2581,23 +2594,66 @@ Esta práctica se verificó formalmente el 16/11/2026: la PR #36 (`docs/t026-pas
 
 **Figura 128.** Publicación oficial de la versión `v4.0.1` en GitHub Releases incorporando notas de versión detalladas y el archivo adjunto `reportes-calidad-v4.0.1.zip`.
 
-#### 3.4.3 Construcción del Sistema, Automatización CI/CD y Herramientas
+#### 3.4.3 Construcción del Sistema, Automatización CI/CD y Herramientas Modernas
 
-La construcción y verificación del sistema se encuentra completamente automatizada mediante un pipeline de **GitHub Actions** configurado en `.github/workflows/ci.yml`.
+La construcción y la verificación del sistema están automatizadas con la suite de GitHub: dos *workflows* de GitHub Actions en `.github/workflows/` (`ci.yml` y `mantener-activo.yml`), el artefacto de reportes de cada ejecución, el despliegue continuo hacia Render, los *releases* y el ruleset de protección de ramas, apoyados en herramientas modernas del proyecto (Python 3.11, Ruff, pytest, Playwright, Docker, SonarCloud, Supabase y la CLI `gh` usada para las capturas). La sección 3.4.3.1 documenta esa suite de despliegue y la 3.4.3.2 recupera, por ingeniería inversa, la estructura del software que la suite construye (líneas de código, clases, funciones y dependencias), como pide la guía del taller de la Unidad IV.
 
-**Arquitectura del Pipeline CI/CD.** El pipeline se dispara ante eventos `push` o `pull_request` sobre `main` y `develop`. Para optimizar el tiempo de ejecución y el consumo de minutos de GitHub Actions, se implementó un **filtro de rutas (`paths`)**: el pipeline pesado de Python solo se ejecuta cuando se detectan modificaciones en `pmv_fastapi/**` o en los archivos de workflow `.github/workflows/**`. Cambios puramente documentales o diagramáticos no disparan la suite de pruebas unitarias.
+##### 3.4.3.1 Suite de despliegue en GitHub (CI/CD)
 
-El pipeline se compone de dos trabajos secuenciales:
-1. **Trabajo `calidad` (en runner `ubuntu-latest`):**
-   - Descarga del repositorio (`actions/checkout@v4`).
-   - Configuración del entorno Python 3.11 (`actions/setup-python@v5`) con caché de dependencias pip.
-   - Instalación de dependencias del software (`pip install -e ".[dev]"`).
-   - Verificación de formato y análisis estático de código con Ruff (`ruff check .` y `ruff format --check .`).
-   - Verificación de tipos estáticos con Mypy.
-   - Ejecución de la suite completa de 690 pruebas automatizadas con Pytest, generando el reporte de cobertura (`pytest --cov=app --cov-report=term-missing`). Se exige un umbral mínimo de cobertura del 90 % (alcanzando 99,79 % real).
-2. **Trabajo `produccion` (despliegue continuo):**
-   - Condicionado a que el trabajo `calidad` haya concluido exitosamente y la rama sea estrictamente `main`.
-   - Ejecuta una petición HTTP POST autenticada contra el Deploy Hook de Render (`https://api.render.com/deploy/...`) disparando la reconstrucción y despliegue del contenedor Docker en el servicio `softwareanemia-virginia`.
+**Workflows del repositorio.** La Tabla 45 resume los dos *workflows* reales (se leyeron los archivos YAML vigentes en la rama del informe, idénticos a los de `main`).
+
+**Tabla 45.** *Workflows* de GitHub Actions del repositorio (`.github/workflows/`).
+
+| Workflow (archivo) | Disparadores | Filtro de rutas | Trabajos | Propósito |
+| --- | --- | --- | --- | --- |
+| «CI y producción — PMV Anemia Junín» (`ci.yml`) | `push` a `main`, `develop` y `feature/**`; `pull_request` hacia `main` y `develop`; `workflow_dispatch` (manual) | En `push` y en `pull_request`: `pmv_fastapi/**` y `.github/workflows/ci.yml`. Los cambios solo documentales (por ejemplo, `entregables/`) no lo disparan | `calidad-y-pruebas`, `imagen`, `produccion` | Verificar, construir y, desde `main`, desplegar el PMV |
+| «Mantener activo el servicio de Render» (`mantener-activo.yml`) | `schedule` (cada 10 minutos entre las 12:00 y las 23:50 UTC y entre las 00:00 y las 02:50 UTC, es decir, de 07:00 a 22:00 hora de Lima) y `workflow_dispatch` | No aplica | `ping` | Consultar `GET /api/salud` con `curl` (con reintentos) para que el plan gratuito de Render no apague el servicio tras 15 minutos sin tráfico; el propio archivo advierte que GitHub puede retrasar u omitir ejecuciones programadas |
+
+Configuración común de `ci.yml`: permisos mínimos (`permissions: contents: read`), un grupo de concurrencia por *workflow* y rama (`cancel-in-progress: false`, de modo que una ejecución no cancela a otra), directorio de trabajo `pmv_fastapi`, Python 3.11 y *runner* `ubuntu-24.04` (fijado porque Playwright 1.56 no soporta Ubuntu 26.04, según el comentario del archivo). Fragmento resumido (se omiten los pasos):
+
+```yaml
+on:
+  push:
+    branches: [main, develop, "feature/**"]
+    paths: ["pmv_fastapi/**", ".github/workflows/ci.yml"]
+  pull_request:
+    branches: [main, develop]
+    paths: ["pmv_fastapi/**", ".github/workflows/ci.yml"]
+  workflow_dispatch:
+jobs:
+  calidad-y-pruebas:          # ruff, pytest, OpenAPI, PostgreSQL, E2E, SonarCloud
+  imagen:
+    needs: calidad-y-pruebas  # docker build
+  produccion:
+    needs: [calidad-y-pruebas, imagen]
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+```
+
+**Tabla 46.** Trabajos de `ci.yml`, su dependencia y su resultado.
+
+| Trabajo | Condición y dependencia | Qué hace | Resultado |
+| --- | --- | --- | --- |
+| `calidad-y-pruebas` | Siempre que se dispare el *workflow*; límite de 20 min; servicio auxiliar `postgres:16` | Análisis estático, pruebas con cobertura, contrato OpenAPI, pruebas contra PostgreSQL, E2E y SonarCloud | Artefacto `reportes-calidad` (`coverage.xml` y `reporte-pruebas.xml`) |
+| `imagen` | `needs: calidad-y-pruebas`; límite de 15 min | `docker build -t anemia-junin-pmv:<SHA> .` | Comprueba que el `Dockerfile` construye; la imagen no se publica en ningún registro |
+| `produccion` | `needs: [calidad-y-pruebas, imagen]`; solo si la referencia es `main` y el evento no es una PR; límite de 5 min | Verifica el esquema de Supabase y solicita el despliegue a Render | Solicitud aceptada por Render o fallo del trabajo |
+
+Pasos de `calidad-y-pruebas`, con el nombre que tienen en el *workflow*:
+
+1. `actions/checkout@v4` (historial completo, `fetch-depth: 0`) y `actions/setup-python@v5` con Python 3.11 y caché de `pip`.
+2. «Instalar dependencias»: `pip install -r requirements-dev.txt`.
+3. «Análisis estático (ruff)»: `ruff check .` y `ruff format --check .`.
+4. «Pruebas unitarias, integración y arquitectura + cobertura (SQLite)»: `pytest --cov=app --cov-report=xml --cov-report=term-missing --junitxml=reporte-pruebas.xml`. El umbral mínimo de cobertura es `fail_under = 80` en `pmv_fastapi/pyproject.toml`. Cifras por versión: 660 pruebas y 99,79 % (líneas y ramas) en `v4.0-Inc4`, 30/10/2026; 690 pruebas y 99,46 % (líneas) en `v4.0.1`, 09/11/2026 (nota tras la Tabla 21).
+5. «Contrato OpenAPI al día»: `python -m scripts.exportar_openapi --verificar`.
+6. «Pruebas de integración contra PostgreSQL»: crea el esquema `db/01_esquema_postgresql.sql` en el servicio `postgres:16` y ejecuta `pytest tests/integracion`.
+7. «Pruebas E2E (Playwright)»: instala Chromium y ejecuta `pytest tests/e2e -m e2e` (28 pruebas en `v4.0-Inc4`).
+8. «Publicar reportes» (también si algo falla): sube el artefacto `reportes-calidad`.
+9. «Análisis SonarCloud»: solo se ejecuta si el *secret* `SONAR_TOKEN` está definido (`SonarSource/sonarqube-scan-action@v5`); la ejecución sobre la PR #29 dejó un *Quality Gate* con observación por duplicación en código nuevo (laboratorio SCM de S13, dominio 9). El archivo `sonar-project.properties` conserva el marcador `REEMPLAZAR_ORGANIZACION`.
+
+El CI no ejecuta Mypy, SAST (Semgrep o Bandit) ni auditoría de dependencias (hallazgo H-7 de la Tabla 35).
+
+El trabajo `imagen` valida que el `Dockerfile` (base `python:3.11-slim`, usuario sin privilegios `appuser`, `HEALTHCHECK` sobre `/api/salud` y arranque con `uvicorn`) construye, pero **no publica** la imagen: el proyecto todavía no usa *GitHub Container Registry* (GHCR). Publicarla con cada etiqueta SemVer es la mejora propuesta en la recomendación 2 y en el dominio 11 del PDCA. Render construye su propia imagen a partir del repositorio cuando recibe el *deploy hook*.
+
+**Despliegue en Render.** El trabajo `produccion` (1) exige los *secrets* `SUPABASE_DATABASE_URL` y `RENDER_DEPLOY_HOOK_URL`; (2) comprueba que el *hook* sea una URL HTTPS de `api.render.com`; (3) verifica en una sesión de solo lectura que el esquema 4.0 existe en Supabase (consultas `LIMIT 0` sobre `nino`, `asistencia_control`, `evaluacion_hemoglobina`, `v_ultimo_control`, `visita_domiciliaria`, `operacion_sincronizada`, `conflicto_sincronizacion`, `recordatorio` y `barrera`), sin modificar producción; y (4) envía un `POST` al *hook* con el parámetro `ref` igual al commit probado. El *script* espera una respuesta 200 o 202 y recuerda que hay que confirmar el estado *Live* en Render, porque la aceptación de la solicitud no certifica el despliegue final. La aplicación está en <https://softwareanemia-virginia.onrender.com> (región Virginia, alineada con Supabase) y `/api/salud` responde HTTP 200; el panel de Render con el servicio en estado *Live* es la Figura 114.
 
 ![Captura obligatoria 5: Pipeline de GitHub Actions ejecutado con éxito.](../semana-13/laboratorio-scm/evidencias/web_a4_run_pr13.png)
 
@@ -2607,15 +2663,156 @@ El pipeline se compone de dos trabajos secuenciales:
 
 **Figura 130.** Ejecución exitosa del pipeline de CI sobre la PR #29 tras corregir observaciones de formato de Ruff, habilitando el merge limpio a `develop`.
 
-**Diagnóstico del Despliegue en Render.** La aplicación web se encuentra desplegada y en operación activa en la URL pública: <https://softwareanemia-virginia.onrender.com>. El servicio en la nube (región Virginia, alineada con la base de datos Supabase) responde correctamente con HTTP 200 en `/api/salud`. No obstante, la auditoría SCM identificó que el webhook de despliegue automático presentó fallas intermitentes de red en ciertas ejecuciones de GitHub Actions; este hallazgo fue documentado en el dominio 10 del PDCA para su remediación mediante reintentos exponenciales y validación del secreto `RENDER_DEPLOY_HOOK_URL`.
+![Trabajos del pipeline en dos ejecuciones: una de PR y un push a main con produccion fallida.](../semana-13/laboratorio-scm/evidencias/cli_a4_jobs.png)
+
+**Figura 131.** Trabajos del pipeline en dos ejecuciones (`gh run view`, 14/11/2026): en la ejecución de la PR #13 `calidad-y-pruebas` e `imagen` pasan y `produccion` se omite por no ser `main`; en un *push* a `main` los dos primeros pasan y `produccion` falla en el paso «Verificar esquema sin modificar producción y solicitar despliegue» (`Process completed with exit code 1`).
+
+![Ejecución de main con calidad-y-pruebas e imagen en verde y produccion en rojo.](../semana-13/laboratorio-scm/evidencias/web_a4_run_produccion_fallida.png)
+
+**Figura 132.** Grafo de trabajos de una ejecución sobre `main` (GitHub Actions, run #50): `calidad-y-pruebas` (2 min 50 s) e `imagen` (22 s) en verde y `produccion` (11 s) en rojo, con la anotación `Process completed with exit code 1`.
+
+**Diagnóstico del despliegue.** La auditoría SCM de S13 observó que los *push* a `main` terminaban con `produccion` en rojo (Figuras 131 y 132); el laboratorio de S13 lo atribuyó a la suspensión del servicio gratuito en Render, y la anotación del trabajo no detalla la causa. Es el dominio 10 del PDCA, en estado «En proceso». Como mitigación del arranque en frío del plan gratuito existe el *workflow* `mantener-activo.yml`; para el fallo del *hook*, el informe solo propone reintentos y avisos automáticos (recomendación 3), que no están implementados.
+
+**Entornos y *secrets* (sin valores).** La Tabla 47 lista los datos sensibles que usa el CI; sus valores no se publican ni figuran en el repositorio.
+
+**Tabla 47.** *Secrets* y credenciales que usan los *workflows* (sin valores).
+
+| Nombre | Dónde se usa | Finalidad |
+| --- | --- | --- |
+| `SONAR_TOKEN` | `calidad-y-pruebas` (condición del paso de SonarCloud) | Autenticar el análisis en SonarCloud |
+| `GITHUB_TOKEN` (automático) | Paso de SonarCloud | Token que GitHub entrega a cada ejecución; el *workflow* lo limita a `contents: read` |
+| `SUPABASE_DATABASE_URL` | `produccion` | Conectar a PostgreSQL de Supabase (`sslmode=require`) para verificar el esquema en solo lectura |
+| `RENDER_DEPLOY_HOOK_URL` | `produccion` | URL del *deploy hook* de Render; se valida como HTTPS de `api.render.com` y se le añade `ref=<commit>` |
+| `postgres` / `postgres` (credenciales de prueba) | Servicio `postgres:16` de `calidad-y-pruebas` | Base efímera del *runner* para las pruebas de integración; no es producción |
+
+El *workflow* no declara `environment:`, así que no se usaron *GitHub Environments* (sin aprobaciones manuales ni *secrets* por entorno). Hay un único destino, Render (producción), alimentado desde `main`; no existe un entorno de *staging*, que la guía modelo sí menciona.
+
+**Protecciones.** El ruleset `ownermerge` (sección 3.4.1, Figuras 122 y 123) protege `main` y `develop` con `deletion`, `non_fast_forward` y `pull_request` (1 aprobación) y una excepción para el rol *Repository admin*. No exige todavía que `calidad-y-pruebas` esté en verde, de modo que el CI informa pero no bloquea la fusión; es una acción pendiente.
+
+**Tabla 48.** Componentes de la suite de GitHub, herramienta o archivo que los implementa y evidencia en este informe.
+
+| Componente de la suite de GitHub | Herramienta o archivo | Evidencia |
+| --- | --- | --- |
+| Solicitudes de cambio (RFC) | GitHub Issues; `.github/ISSUE_TEMPLATE/change_request.md` | Tabla 42; Figuras 120 y 121 |
+| Revisión por pares y *pull requests* | `.github/PULL_REQUEST_TEMPLATE.md`; PR #36 y #37 | Figura 124 |
+| Protección de ramas | Ruleset `ownermerge` (`deletion`, `non_fast_forward`, `pull_request`) | Figuras 122 y 123 |
+| Ramificación GitFlow | `main`, `develop`, `feature/*`; `CONTRIBUTING.md` | Tabla 43; Figuras 125 y 126 |
+| Integración continua | `ci.yml`, trabajo `calidad-y-pruebas` (Ruff, pytest, OpenAPI, PostgreSQL, Playwright) | Figuras 99, 129, 130 y 131 |
+| Análisis de calidad | Ruff; SonarCloud (paso condicionado a `SONAR_TOKEN`) | Figuras 111 y 112 |
+| Construcción de la imagen | `ci.yml`, trabajo `imagen`; `pmv_fastapi/Dockerfile` | Figura 131 |
+| Artefactos de cada ejecución | `actions/upload-artifact@v4` (`reportes-calidad`) | Figuras 131 y 128 |
+| Despliegue continuo | `ci.yml`, trabajo `produccion`; *deploy hook* de Render; Supabase | Figuras 114, 131 y 132 |
+| Servicio activo | `mantener-activo.yml` | Sin captura propia en este informe |
+| Versionado y *releases* | Etiquetas SemVer y GitHub Releases | Tabla 44; Figuras 127, 128 y 134 |
+| *Secrets* y entornos | Settings, *Secrets and variables*, Actions; sin *Environments* | Tabla 47 (sin valores) |
+| Registro de contenedores (GHCR) | No implementado | Recomendación 2 |
+
+##### 3.4.3.2 Ingeniería inversa del software
+
+Para recuperar la estructura real del producto y comprobar que el código respeta la arquitectura hexagonal declarada en 3.2.3, se analizó `pmv_fastapi/app` (90 archivos Python; no se incluyen `tests/`, `web/` ni los *scripts*) en el commit `b5b1c26` de la rama del informe. El último commit que modificó `app/` es `e6d8c4c` (09/11/2026), sobre el que se etiquetó `v4.0.1`. La versión declarada en el código es `4.0.0-inc4` (`app/main.py` y `pyproject.toml`); la cadena «4.0.1» no figura en esos archivos, por lo que `v4.0.1` es la etiqueta de publicación del hotfix.
+
+**Procedimiento y herramienta.** La guía del taller de la Unidad IV propone SciTools Understand, que emite los reportes *Metrics*, *Dependencies*, *Class Metrics*, *Function Metrics* y *Architecture*. El equipo no dispuso de la herramienta ni de licencia, así que **no se emitieron reportes de Understand**. En su lugar se desarrolló un analizador propio, `reporte_ingenieria_inversa.py` (unas 300 líneas, solo biblioteca estándar de Python, módulo `ast`; no ejecuta el código analizado), que produce las mismas vistas. El procedimiento es: (1) recorrer los 90 archivos de `app/`; (2) construir el árbol sintáctico de cada uno; (3) asignarlo a una capa (`domain`, `ports`, `application`, `adapters` o `main`) por su ruta; (4) contar líneas totales, de código, de comentarios (los *docstrings* cuentan como comentarios) y en blanco; (5) recorrer clases, funciones y métodos con sus líneas y atributos; (6) calcular una aproximación de la complejidad ciclomática de McCabe (parte de 1 y suma 1 por cada `if`, expresión condicional, `for`, `while`, `try`, `with`, operador `and` u `or` adicional, cláusula de comprensión y `case`); (7) extraer las sentencias `import` y armar la matriz de dependencias entre capas y entre paquetes; (8) verificar las reglas hexagonales; y (9) escribir los CSV, el JSON y el grafo. Se reproduce desde la raíz del repositorio con `pmv_fastapi/.venv/Scripts/python.exe entregables/semana-15/ingenieria_inversa/reporte_ingenieria_inversa.py`.
+
+Limitaciones: es un análisis estático (no mide cobertura ni defectos), la complejidad es una aproximación que puede diferir de la de Understand, las dependencias salen solo de las sentencias `import` (no se detecta el acoplamiento por inyección en `main.py`) y, sin Graphviz instalado, el grafo se dibuja con un generador SVG propio. Por eso tampoco se regeneraron los diagramas D01 y D02 de la semana 13 (Tabla 38 y Figuras 108 y 109), que se conservan como se versionaron.
+
+**Tabla 49.** Reportes generados por la ingeniería inversa y su equivalente en SciTools Understand (carpeta `entregables/semana-15/ingenieria_inversa/`).
+
+| Archivo de salida | Reporte equivalente de Understand | Contenido |
+| --- | --- | --- |
+| `metricas.json` | *Metrics* (resumen) y *Architecture* | Totales, métricas por capa, 10 funciones más complejas, matriz de dependencias entre capas, paquetes de terceros por capa, violaciones hexagonales y aristas entre paquetes |
+| `metricas_capas.csv` | *Metrics* por capa | 5 filas: líneas, clases, funciones, métodos y complejidad de cada capa |
+| `metricas_archivos.csv` | *Metrics* por archivo | 90 filas: líneas totales, de código, de comentarios y en blanco, clases, funciones y métodos |
+| `metricas_clases.csv` | *Class Metrics* | 204 filas: archivo, capa, clase, bases, métodos, atributos y líneas |
+| `metricas_funciones.csv` | *Function Metrics* | 500 filas: archivo, capa, clase, función o método, línea de inicio, líneas y complejidad ciclomática |
+| `dependencias_paquetes.dot` e `img/dependencias_paquetes.svg` | *Dependencies* | Grafo de 12 paquetes con el número de importaciones en cada arista |
+| `Informe_Ingenieria_Inversa_Anemia_Junin.md` (PDF en `exportados/semana-15/`) | Informe de síntesis de *Architecture* | Procedimiento, tablas, arquitectura recuperada, verificación hexagonal y hallazgos |
+| `reporte_ingenieria_inversa.py` | Generador (equivale a `und -metrics`) | Código fuente del analizador |
+
+**Líneas de código.** La Tabla 50 da el tamaño y la complejidad por capa, calculados desde `metricas_archivos.csv` y `metricas_funciones.csv`. Los archivos con más líneas de código son `adapters/outbound/persistence/sqlalchemy_repo.py` (868), `adapters/inbound/http/api.py` (819) y `adapters/inbound/http/esquemas.py` (442).
+
+**Tabla 50.** Líneas de código, clases, funciones y complejidad ciclomática por capa de la arquitectura hexagonal (`pmv_fastapi/app`).
+
+| Capa | Archivos | Líneas totales | Líneas de código | Comentarios | En blanco | Clases | Funciones y métodos | Complejidad ciclomática media / máxima |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | --- |
+| domain | 30 | 2 818 | 2 018 | 287 | 513 | 86 | 101 | 4,83 / 17 |
+| ports | 26 | 473 | 240 | 72 | 161 | 29 | 87 | 1,00 / 1 |
+| application | 14 | 1 647 | 1 394 | 85 | 168 | 14 | 94 | 3,97 / 16 |
+| adapters | 18 | 3 385 | 2 740 | 133 | 512 | 74 | 212 | 2,57 / 12 |
+| main | 2 | 163 | 136 | 9 | 18 | 1 | 6 | 4,00 / 10 |
+| **Total** | **90** | **8 486** | **6 528** | **586** | **1 372** | **204** | **500** | **3,03 / 17** |
+
+**Métricas de clases.** La Tabla 51 totaliza las 204 clases por capa y la Tabla 52 lista las diez más grandes, ambas calculadas desde `metricas_clases.csv`. El dominio se expresa sobre todo con modelos de datos (86 clases y 450 atributos, con 0,10 métodos por clase) y funciones puras (92 funciones); los puertos son 29 clases `Protocol` con 87 métodos abstractos; la lógica con más métodos está en los adaptadores de persistencia y en los servicios de aplicación. Con 54 líneas, `ServicioBarreras` empata con `CacheAgendas` en el décimo lugar.
+
+**Tabla 51.** Métricas de clases por capa (204 clases).
+
+| Capa | Clases | Con base declarada | Métodos | Atributos | Métodos por clase | Atributos por clase |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| domain | 86 | 35 | 9 | 450 | 0,10 | 5,23 |
+| ports | 29 | 29 | 87 | 0 | 3,00 | 0,00 |
+| application | 14 | 14 | 86 | 57 | 6,14 | 4,07 |
+| adapters | 74 | 70 | 114 | 499 | 1,54 | 6,74 |
+| main | 1 | 1 | 1 | 0 | 1,00 | 0,00 |
+| **Total** | **204** | **149** | **297** | **1 006** | **1,46** | **4,93** |
+
+**Tabla 52.** Las diez clases con más líneas (`metricas_clases.csv`).
+
+| N.° | Clase | Archivo (en `app/`) | Capa | Bases | Métodos | Atributos | Líneas |
+| ---: | --- | --- | --- | --- | ---: | ---: | ---: |
+| 1 | `RepositorioSQLAlchemy` | `adapters/outbound/persistence/sqlalchemy_repo.py` | adapters | 5 puertos (RepositorioNinos, …) | 48 | 3 | 475 |
+| 2 | `ServicioSincronizacion` | `application/servicio_sincronizacion.py` | application | SincronizarOperaciones, GestionarConflictos | 20 | 9 | 308 |
+| 3 | `RepositorioEnMemoria` | `adapters/outbound/persistence/memoria.py` | adapters | 5 puertos (RepositorioNinos, …) | 42 | 7 | 263 |
+| 4 | `ServicioExpediente` | `application/servicio_expediente.py` | application | 3 puertos (GestionarExpediente, …) | 11 | 3 | 211 |
+| 5 | `ServicioRecordatorios` | `application/servicio_recordatorios.py` | application | 4 puertos (GenerarRecordatorios, …) | 13 | 8 | 208 |
+| 6 | `ServicioImportacion` | `application/servicio_importacion.py` | application | ImportarDataset | 6 | 3 | 116 |
+| 7 | `SupabaseAuth` | `adapters/outbound/supabase_auth.py` | adapters | ProveedorIdentidad | 10 | 5 | 85 |
+| 8 | `ServicioSesion` | `application/servicio_sesion.py` | application | GestionarSesiones | 7 | 4 | 64 |
+| 9 | `NotificadorWhatsAppCloud` | `adapters/outbound/notificaciones/whatsapp_cloud.py` | adapters | — | 4 | 5 | 55 |
+| 10 | `CacheAgendas` | `application/cache_agendas.py` | application | ProveedorAgendasActivos | 5 | 7 | 54 |
+
+**Métricas de funciones.** De las 500 funciones y métodos, 428 (85,6 %) tienen complejidad menor o igual a 5, 44 están entre 6 y 10 y 28 superan 10. La Tabla 53 muestra las diez de mayor complejidad ciclomática (`metricas_funciones.csv`); `extraer_eventos` y `_contar`, ambas en `domain/service/notificaciones.py`, son las primeras candidatas a refactorización.
+
+**Tabla 53.** Las diez funciones y métodos de mayor complejidad ciclomática.
+
+| N.° | Función o método | Archivo (en `app/`) | Capa | Línea | Líneas | Complejidad |
+| ---: | --- | --- | --- | ---: | ---: | ---: |
+| 1 | `extraer_eventos` | `domain/service/notificaciones.py` | domain | 252 | 24 | 17 |
+| 2 | `_contar` | `domain/service/notificaciones.py` | domain | 294 | 13 | 17 |
+| 3 | `ServicioExpediente.actualizar_datos` | `application/servicio_expediente.py` | application | 113 | 32 | 16 |
+| 4 | `validar_datos_barrera` | `domain/service/barreras.py` | domain | 71 | 27 | 16 |
+| 5 | `ServicioExpediente.listar_seguimiento` | `application/servicio_expediente.py` | application | 153 | 50 | 15 |
+| 6 | `localizar_control_registrable` | `domain/service/asistencia.py` | domain | 44 | 21 | 15 |
+| 7 | `ServicioRecordatorios._generar` | `application/servicio_recordatorios.py` | application | 105 | 34 | 14 |
+| 8 | `ServicioSincronizacion._aplicar_cliente` | `application/servicio_sincronizacion.py` | application | 320 | 31 | 14 |
+| 9 | `_resumir` | `domain/service/agenda.py` | domain | 283 | 12 | 14 |
+| 10 | `validar_datos_visita` | `domain/service/visitas.py` | domain | 81 | 28 | 14 |
+
+**Dependencias y arquitectura.** La Tabla 54 cuenta las sentencias `import` de cada capa (fila) hacia las demás (columna); las importaciones dentro de la misma capa no se cuentan. La Figura 133 muestra el grafo entre los 12 paquetes (cada arista indica el número de importaciones).
+
+**Tabla 54.** Matriz de dependencias entre capas (número de sentencias `import`).
+
+| Origen (fila) → destino (columna) | domain | ports | application | adapters | main |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| domain | – | 0 | 0 | 0 | 0 |
+| ports | 22 | – | 0 | 0 | 0 |
+| application | 66 | 57 | – | 0 | 0 |
+| adapters | 36 | 28 | 0 | – | 0 |
+| main | 1 | 1 | 12 | 8 | – |
+
+![Dependencias entre paquetes de pmv_fastapi/app.](ingenieria_inversa/img/dependencias_paquetes.svg)
+
+**Figura 133.** Dependencias entre paquetes de `pmv_fastapi/app` recuperadas por ingeniería inversa (número de importaciones entre paquetes).
+
+**Lectura de la regla hexagonal.** Todas las flechas apuntan hacia el dominio: `domain` no importa a ninguna otra capa (fila de ceros), `ports` solo importa `domain` (22), `application` importa `domain` (66) y `ports` (57) y no importa adaptadores, y `adapters` importa `domain` (36) y `ports` (28) sin tocar `application`. Solo `main.py`, la raíz de composición, conoce a los adaptadores (8) y a la aplicación (12). Los paquetes de terceros aparecen únicamente en `adapters` (fastapi 6, httpx 4, sqlalchemy 3, pydantic 2) y en `main` (fastapi 4, starlette 1); `domain`, `ports` y `application` solo usan la biblioteca estándar. Las cuatro reglas verificadas dieron **0 violaciones**: `domain` no importa `adapters`, `application` ni `main`; `domain` no importa frameworks ni terceros; `ports` no importa `adapters`; y `application` no importa `adapters`. Esto confirma, sobre el código vigente, el resultado de las 25 pruebas de arquitectura de 3.2.3 y 3.3.1. La verificación se basa en las sentencias `import` y no detecta dependencias que lleguen por inyección.
+
+**Hallazgos.** La complejidad media global es 3,03 (máxima 17) y se concentra en pocas funciones; el dominio tiene la mayor media (4,83) porque allí viven las reglas clínicas y de validación, que deben seguir cubiertas por pruebas antes de modificarse. Los adaptadores concentran el tamaño (`sqlalchemy_repo.py`, con una clase de 48 métodos que implementa cinco puertos, y `api.py`), y `ServicioExpediente` y `ServicioSincronizacion` reúnen varias responsabilidades con funciones de complejidad 14 a 16. Estas mejoras y la de incorporar el análisis como paso del CI son propuestas y no están aplicadas. El informe completo (`Informe_Ingenieria_Inversa_Anemia_Junin.md`) se entrega además en PDF (Anexo F).
 
 #### 3.4.4 Mejora Continua del Proceso SCM (Ciclo PDCA)
 
 La gestión de configuración no se concibe como una actividad estática, sino como un proceso ingenieril sujeto a **mejora continua mediante el ciclo PDCA (Plan, Do, Check, Act)**.
 
-**Matriz Unificada de Trazabilidad SCM.** La Tabla 45 demuestra la trazabilidad bidireccional completa entre solicitudes de cambio, issues, ramas GitFlow, pull requests, tags semánticos y artefactos desplegados:
+**Matriz Unificada de Trazabilidad SCM.** La Tabla 55 demuestra la trazabilidad bidireccional completa entre solicitudes de cambio, issues, ramas GitFlow, pull requests, tags semánticos y artefactos desplegados:
 
-**Tabla 45.** Matriz unificada de trazabilidad SCM (Cambio ➔ Issue ➔ Rama ➔ PR ➔ Tag ➔ Release / Artefacto) (S13, Laboratorio SCM, Tabla 5).
+**Tabla 55.** Matriz unificada de trazabilidad SCM (Cambio ➔ Issue ➔ Rama ➔ PR ➔ Tag ➔ Release / Artefacto) (S13, Laboratorio SCM, Tabla 5).
 
 | ID Solicitud / Requisito | Issue en GitHub | Rama Git (GitFlow) | Pull Request y Code Review | Tag Semántico / Release | Artefacto / Despliegue |
 | --- | :---: | --- | :---: | :---: | --- |
@@ -2637,7 +2834,7 @@ La gestión de configuración no se concibe como una actividad estática, sino c
 
 **Indicadores del Proceso SCM Antes y Después del PDCA.** La aplicación sistemática de acciones correctivas permitió transformar sustancialmente la madurez operativa del equipo:
 
-**Tabla 46.** Indicadores del proceso de gestión de la configuración (SCM) antes y después del PDCA (S13, Laboratorio SCM, Tabla 6; actualizado con T-026).
+**Tabla 56.** Indicadores del proceso de gestión de la configuración (SCM) antes y después del PDCA (S13, Laboratorio SCM, Tabla 6; actualizado con T-026).
 
 | Indicador del proceso SCM | Antes del 06/11 | 06/11 a 14/11 (tarde) | Al 14/11 (noche) | Al 16/11 (con T-026) | Meta final | Evidencia / Figuras |
 | --- | :---: | :---: | :---: | :---: | :---: | --- |
@@ -2652,9 +2849,9 @@ La gestión de configuración no se concibe como una actividad estática, sino c
 | Ejecuciones de CI en `main` con calidad en verde | — | 7 / 7 (100 %) | 7 / 7 (100 %) | **7 / 7 (100 %)** | 100 % | Figura 129 |
 | Releases con notas y artefactos adjuntos | 0 / 0 | 5 notas / 0 artef. | 6 notas / 2 artef. | **6 notas / 2 con artefactos** | Artefacto en c/u | Figuras 127, 128 |
 
-**Cuadro de Aplicación del Modelo PDCA (12 Dominios).** La Tabla 47 detalla el ciclo PHVA aplicado a los doce dominios del proceso SCM:
+**Cuadro de Aplicación del Modelo PDCA (12 Dominios).** La Tabla 57 detalla el ciclo PHVA aplicado a los doce dominios del proceso SCM:
 
-**Tabla 47.** Cuadro de aplicación del modelo PDCA al proceso de gestión de la configuración (12 dominios) (S13, Cuadro PDCA, Tabla 2; actualizado al 16/11/2026).
+**Tabla 57.** Cuadro de aplicación del modelo PDCA al proceso de gestión de la configuración (12 dominios) (S13, Cuadro PDCA, Tabla 2; actualizado al 16/11/2026).
 
 | N.° | Dominio SCM | PLAN: Hallazgo identificado | DO: Acción ejecutada | Responsable | CHECK: Verificación objetiva | ACT: Estandarización y mejora | Estado actual |
 | :---: | --- | --- | --- | --- | --- | --- | :---: |
@@ -2666,7 +2863,7 @@ La gestión de configuración no se concibe como una actividad estática, sino c
 | **6** | Integración por Pull Request | Antes del 06/11 la mitad de integraciones fueron commits directos | Canalizar el 100 % de modificaciones mediante PRs | Todo el equipo | Historial git de primer padre: 100 % merges desde el 06/11 | Ruleset bloquea cualquier intento de push directo | **Verificado** |
 | **7** | Ramificación GitFlow | `develop` había quedado desfasada y se trabajaba sobre `main` | Sincronizar `develop` con `main` (PR #28) y sanear 17 ramas | Porras V. · Auqui H. | `develop` sincronizada; solo 2 ramas permanentes activas | Flujo de ramas `feature/*` derivando solo desde `develop` | **Verificado** |
 | **8** | Convención de commits | Antes del 06/11 solo 22 % seguía formato convencional | Adoptar especificación en `CONTRIBUTING.md` y plantillas | Huamani R. | Indicador subió a 87,5 % en commits recientes | Instalar linter de títulos de PR en GitHub Actions | **Verificado** |
-| **9** | Construcción y CI | Pipeline fallaba en imports por formato de Ruff en PR #29 | Corregir formato Ruff y optimizar con filtro `paths` | Auqui H. | Ejecución verde de PR #29 antes del merge | Status check obligatorio en ruleset para habilitar merge | **Verificado** |
+| **9** | Construcción y CI | Pipeline fallaba en imports por formato de Ruff en PR #29 | Corregir formato Ruff y optimizar con filtro `paths` | Auqui H. | Ejecución verde de PR #29 antes del merge | Pendiente: exigir el trabajo `calidad-y-pruebas` como *status check* obligatorio del ruleset | **Verificado** |
 | **10** | Despliegue continuo (CD) | Fallo intermitente en webhook de despliegue a Render | Diagnóstico de credenciales y reintentos en webhook | Porras V. | URL `/api/salud` responde HTTP 200 en Render Virginia | Notificaciones automáticas de fallo de deploy hook | **En proceso** |
 | **11** | Gestión de releases | Releases no contaban con artefactos binarios o zips adjuntos | Publicar release `v4.0.1` con `reportes-calidad-v4.0.1.zip` | Huamani R. | Release `v4.0.1` con assets verificados en GitHub API | Publicar imagen de contenedor en GitHub Container Registry (GHCR) | **En proceso** |
 | **12** | Auditoría SCM | Auditorías previas manuales y dispersas sin scripts | Script `capturar_evidencias_scm.py` que captura 34 evidencias | Huamani R. | Script ejecutable de forma reproducible en local | Ejecución periódica del script al cierre de cada sprint | **Verificado** |
@@ -2676,9 +2873,9 @@ La gestión de configuración no se concibe como una actividad estática, sino c
 
 #### 3.4.5 Aporte del VIII Congreso Internacional de Ingeniería y Arquitectura
 
-El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitectura (constancia en el Anexo E). La ponencia más relacionada con esta unidad fue «Implementación de BIM en proyectos de infraestructura pública», del Ing. Ángel Vladimir Paredes Postales, de la Autoridad Nacional de Infraestructura (ANIN). BIM es, en esencia, gestión de configuración aplicada a la información de obras. La consigna del curso sugería para la Unidad IV la ponencia del Ing. Alejandro Manuel Martínez (UBA), sobre tecnología espacial; se incluye en la matriz, pero la de BIM se corresponde de forma más directa con la gestión de configuración del proyecto (Tabla 48).
+El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitectura (constancia en el Anexo E). La ponencia más relacionada con esta unidad fue «Implementación de BIM en proyectos de infraestructura pública», del Ing. Ángel Vladimir Paredes Postales, de la Autoridad Nacional de Infraestructura (ANIN). BIM es, en esencia, gestión de configuración aplicada a la información de obras. La consigna del curso sugería para la Unidad IV la ponencia del Ing. Alejandro Manuel Martínez (UBA), sobre tecnología espacial; se incluye en la matriz, pero la de BIM se corresponde de forma más directa con la gestión de configuración del proyecto (Tabla 58).
 
-**Tabla 48.** Correspondencia entre las prácticas de la ponencia BIM (ANIN) y la gestión de configuración del proyecto.
+**Tabla 58.** Correspondencia entre las prácticas de la ponencia BIM (ANIN) y la gestión de configuración del proyecto.
 
 | Práctica presentada en la ponencia | Práctica equivalente en el proyecto | Evidencia |
 | --- | --- | --- |
@@ -2689,7 +2886,7 @@ El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitec
 | Madurez «Definido → Integrado → Optimizado»; «lo que no se mide no se mejora» | Indicadores del proceso SCM medidos antes y después, ciclo PDCA y niveles de capacidad CMMI | 3.4.4 y 3.3.3 |
 | Orden «procesos, personas y tecnología» antes de comprar herramientas | Se definió primero el flujo de cambio (RFC → PR → CI → release) y después se configuró la suite de GitHub | 3.4.1 a 3.4.3 |
 
-**Tabla 49.** Matriz de vinculación de las ponencias con las unidades del sílabo (consigna S14).
+**Tabla 59.** Matriz de vinculación de las ponencias con las unidades del sílabo (consigna S14).
 
 | Unidad del sílabo | Ponencia | Vinculación con el proyecto |
 | --- | --- | --- |
@@ -2704,13 +2901,13 @@ El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitec
    El diagnóstico riguroso sobre el dataset real de la DIRESA Junín (12 486 registros HIS) demostró que el problema sanitario radicaba en la pérdida sistemática del seguimiento (53,7 % de abandono a los 6 meses) y en la falta de visibilidad de las barreras familiares. El diseño del proceso **TO-BE** intervino sobre las seis brechas identificadas (B1 a B6), logrando un valor acumulado medido de **M3.1 = 75,0 %** (cuatro brechas con mecanismo automatizado completamente verificado y una parcial), demostrando que la ingeniería de software aportó valor medible a la organización antes de la construcción técnica.
 
 2. **Unidad II — Sastrería del Ciclo de Vida y Desacoplamiento Arquitectónico:**
-   La adaptación (*tailoring*) ponderada entre siete enfoques justificó la selección de un modelo híbrido iterativo-incremental gestionado con Scrum y prácticas DevOps (calificación 4,75 sobre 5,0). La estructuración de la **Arquitectura Hexagonal** en Python puro (`/app/domain/`) garantizó el aislamiento estricto de las reglas clínicas y de agenda: el análisis AST y 25 pruebas de arquitectura automatizadas demostraron un **0,00 % de contaminación** por marcos externos, asegurando que la lógica de negocio pueda evolucionar y probarse con independencia de la interfaz web o el motor de base de datos.
+   La adaptación (*tailoring*) ponderada entre siete enfoques justificó la selección de un modelo híbrido iterativo-incremental gestionado con Scrum y prácticas DevOps (calificación 4,75 sobre 5,0). La estructuración de la **Arquitectura Hexagonal** en Python puro (`/app/domain/`) garantizó el aislamiento estricto de las reglas clínicas y de agenda: el análisis AST y 25 pruebas de arquitectura automatizadas demostraron un **0,00 % de contaminación** por marcos externos (confirmado por la ingeniería inversa de los 90 archivos de `app/`, con 0 violaciones de la regla hexagonal, sección 3.4.3.2), asegurando que la lógica de negocio pueda evolucionar y probarse con independencia de la interfaz web o el motor de base de datos.
 
 3. **Unidad III — Evaluación Multidimensional de Calidad y Capacidad del Proceso:**
-   La integración de los modelos **GQM**, **FURPS+**, **OWASP Top 10:2025** y **CMMI-DEV** proporcionó una auditoría objetiva: se alcanzaron 690 pruebas automatizadas con 99,79 % de cobertura, contraste accesible de 7,1:1 (WCAG 2.1 AA) y 0 vulnerabilidades críticas en el análisis estático. La evaluación CMMI-DEV situó al equipo en **Nivel de Capacidad 2 en 3 áreas** (ESTIM, PLAN, CM) y Nivel 1 en 4 áreas, permitiendo formular un plan de mejora continua (CAR) estructurado en 19 acciones correctivas que redujo los desvíos del proyecto.
+   La integración de los modelos **GQM**, **FURPS+**, **OWASP Top 10:2025** y **CMMI-DEV** proporcionó una auditoría objetiva: se midieron 660 pruebas automatizadas con 99,79 % de cobertura de líneas y ramas en `v4.0-Inc4` (30/10/2026) y 690 pruebas con 99,46 % de cobertura de líneas en `v4.0.1` (09/11/2026); en accesibilidad (WCAG 2.1 AA), 22 de 23 pares de texto cumplen 4,5:1 y 3 de 8 componentes cumplen 3:1; y en seguridad, las herramientas SAST y SCA no confirmaron vulnerabilidades altas o críticas, pero la revisión manual halló 1 hallazgo alto (H-1) y 6 medios que aún no están corregidos. La evaluación CMMI-DEV situó al equipo en **Nivel de Capacidad 2 en 3 áreas** (PLAN, CM y VER) y Nivel 1 en 4 áreas (ESTIM, PQA, VAL y CAR), permitiendo formular un plan de mejora continua (CAR) estructurado en 19 acciones correctivas que redujo los desvíos del proyecto.
 
 4. **Unidad IV — Madurez en Gestión de Configuración (SCM) y Ciclo PDCA:**
-   La implementación formal de la suite de GitHub bajo la disciplina SCM transformó la madurez operativa del equipo: se alcanzó un 100 % de integraciones canalizadas por Pull Requests, 100 % de RFCs evaluadas por el CCB, protección activa mediante el ruleset `ownermerge` en `main` y `develop`, y se verificó formalmente la revisión de código por pares en las PRs #36 y #37. El ciclo PDCA sobre los 12 dominios de configuración demostró que la gestión de versiones (SemVer `v1.0-PMV` a `v4.0.1`), la automatización CI/CD con filtro de rutas y la trazabilidad unificada garantizan la repetibilidad y el control de calidad en cada entrega.
+   La implementación formal de la suite de GitHub bajo la disciplina SCM transformó la madurez operativa del equipo: se alcanzó un 100 % de integraciones canalizadas por Pull Requests, 100 % de RFCs evaluadas por el CCB, protección activa mediante el ruleset `ownermerge` en `main` y `develop`, y se verificó formalmente la revisión de código por pares en las PRs #36 y #37. El ciclo PDCA sobre los 12 dominios de configuración demostró que la gestión de versiones (SemVer `v1.0-PMV` a `v4.0.1`), la automatización CI/CD con filtro de rutas (tres trabajos: pruebas y calidad, imagen y producción, sección 3.4.3.1) y la trazabilidad unificada garantizan la repetibilidad y el control de calidad en cada entrega. Quedan pendientes la verificación de estado obligatoria en el ruleset, la publicación de la imagen en un registro de contenedores y la estabilización del trabajo de despliegue.
 
 5. **Madurez del Producto de Software:**
    El producto `pmv_fastapi` evolucionó consistentemente a lo largo de cuatro incrementos funcionales (desde el registro nominal hasta el modo sin conexión, visitas priorizadas y recordatorios con manejo de barreras), respaldado por 28 pruebas de aceptación E2E en Playwright y un despliegue operativo activo en Render Virginia (<https://softwareanemia-virginia.onrender.com>). La entrega de la versión `v4.0.1` consolida una solución técnica robusta, reproducible y alineada con las directrices normativas de salud pública del Perú.
@@ -2721,7 +2918,7 @@ El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitec
 ## 5. RECOMENDACIONES
 
 1. **Institucionalización Estricta de la Revisión por Pares sin Bypass:**
-   Se recomienda mantener permanentemente activo el ruleset `ownermerge` en GitHub y restringir el uso de la excepción administrativa únicamente a contingencias catastróficas debidamente sustentadas en un acta del CCB. Toda futura pull request orientada a `main` o `develop` debe exigir obligatoriamente la aprobación explícita de un revisor par mediante «Approve» en *Files changed* para consolidar el Nivel 3 de CMMI en el área de Verificación y PQA.
+   Se recomienda mantener permanentemente activo el ruleset `ownermerge` en GitHub, añadirle la regla de verificación de estado obligatoria para el trabajo `calidad-y-pruebas` y restringir el uso de la excepción administrativa únicamente a contingencias catastróficas debidamente sustentadas en un acta del CCB. Toda futura pull request orientada a `main` o `develop` debe exigir obligatoriamente la aprobación explícita de un revisor par mediante «Approve» en *Files changed* para consolidar el Nivel 3 de CMMI en el área de Verificación y PQA.
 
 2. **Publicación Automatizada de Contenedores en GitHub Container Registry (GHCR):**
    Para perfeccionar el Dominio 11 del PDCA (Gestión de Versiones y Entregas), se sugiere extender el workflow de GitHub Actions para que cada etiqueta SemVer (`v*.*.*`) construya y publique automáticamente una imagen de contenedor Docker inmutable y firmada en GitHub Packages (GHCR), permitiendo despliegues reproducibles sin depender de la compilación directa en la infraestructura del proveedor de hosting.
@@ -2745,19 +2942,19 @@ El equipo participó en el VIII Congreso Internacional de Ingeniería y Arquitec
 
 Lista numerada en el orden de la primera cita en el texto, según la norma ISO 690:2021 (método numérico):
 
-[1] NUNKESSER, Robin. Using hexagonal architecture for mobile applications. En: *Proceedings of the 17th International Conference on Software Technologies (ICSOFT 2022)*. Setúbal: SCITEPRESS, 2022, pp. 113-120. DOI: https://doi.org/10.5220/0011075100003266.
+[1] NUNKESSER, R. Using hexagonal architecture for mobile applications. En: *Proceedings of the 17th International Conference on Software Technologies (ICSOFT 2022)*. Setúbal: SCITEPRESS, 2022, pp. 113-120. DOI: https://doi.org/10.5220/0011075100003266.
 
-[2] HEEAGER, Lise T. y NIELSEN, Peter Axel. Meshing agile and plan-driven development in safety-critical software: a case study. *Empirical Software Engineering*, 2020, vol. 25, n.° 2, pp. 1035-1062. DOI: https://doi.org/10.1007/s10664-020-09804-z.
+[2] HEEAGER, L. y NIELSEN, P. Meshing agile and plan-driven development in safety-critical software: a case study. *Empirical Software Engineering*, 2020, vol. 25, n.° 2, pp. 1035-1062. DOI: https://doi.org/10.1007/s10664-020-09804-z.
 
-[3] CHAABANE, Mohamed, BOUASSIDA RODRIGUEZ, Ismael, COLOMO-PALACIOS, Ricardo, GAALOUL, Walid y JMAIEL, Mohamed. A modeling approach for Systems-of-Systems by adapting ISO/IEC/IEEE 42010 Standard evaluated by Goal-Question-Metric. *Science of Computer Programming*, 2019, vol. 184, art. 102305. DOI: https://doi.org/10.1016/j.scico.2019.102305.
+[3] CHAABANE, M., BOUASSIDA, I., COLOMO, R., GAALOUL, W. y JMAIEL, M. A modeling approach for Systems-of-Systems by adapting ISO/IEC/IEEE 42010 Standard evaluated by Goal-Question-Metric. *Science of Computer Programming*, 2019, vol. 184, art. 102305. DOI: https://doi.org/10.1016/j.scico.2019.102305.
 
-[4] MARANDI, Mayank, BERTIA, Arpit y SILAS, S. Implementing and automating security scanning to a DevSecOps CI/CD pipeline. En: *2023 World Conference on Communication & Computing (WCONF)*. Raipur: IEEE, 2023, pp. 1-6. DOI: https://doi.org/10.1109/WCONF58270.2023.10235015.
+[4] MARANDI, M., BERTIA, A. y SILAS, S. Implementing and automating security scanning to a DevSecOps CI/CD pipeline. En: *2023 World Conference on Communication & Computing (WCONF)*. Raipur: IEEE, 2023, pp. 1-6. DOI: https://doi.org/10.1109/WCONF58270.2023.10235015.
 
-[5] CUADROS LÓPEZ, Álvaro Javier, GALINDRES, Carlos y RUIZ, Patricia. Modelo de evaluación de madurez en gestión de proyectos para pymes del subsector desarrollo de software. *AD-minister*, 2016, n.° 29, pp. 147-162. DOI: https://doi.org/10.17230/ad-minister.29.7.
+[5] CUADROS, Á., GALINDRES, C. y RUIZ, P. Modelo de evaluación de madurez en gestión de proyectos para pymes del subsector desarrollo de software. *AD-minister*, 2016, n.° 29, pp. 147-162. DOI: https://doi.org/10.17230/ad-minister.29.7.
 
-[6] SANTOS, Josias, DA COSTA, Daniel Alencar y KULESZA, Uirá. Investigating the impact of continuous integration practices on the productivity and quality of open-source projects. En: *Proceedings of the 16th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM '22)*. Nueva York: ACM, 2022, pp. 1-11. DOI: https://doi.org/10.1145/3544902.3546244.
+[6] SANTOS, J., DA COSTA, D. y KULESZA, U. Investigating the impact of continuous integration practices on the productivity and quality of open-source projects. En: *Proceedings of the 16th ACM/IEEE International Symposium on Empirical Software Engineering and Measurement (ESEM '22)*. Nueva York: ACM, 2022, pp. 1-11. DOI: https://doi.org/10.1145/3544902.3546244.
 
-[7] WESTGARD, Cameron M., RIVADENEYRA, Noris y MECHAEL, Patricia. mHealth tool to improve community health agent performance for child development: study protocol for a cluster-randomised controlled trial in Peru. *BMJ Open*, 2019, vol. 9, n.° 11, art. e028361. DOI: https://doi.org/10.1136/bmjopen-2018-028361.
+[7] WESTGARD, C., RIVADENEYRA, N. y MECHAEL, P. mHealth tool to improve community health agent performance for child development: study protocol for a cluster-randomised controlled trial in Peru. *BMJ Open*, 2019, vol. 9, n.° 11, art. e028361. DOI: https://doi.org/10.1136/bmjopen-2018-028361.
 
 [8] INSTITUTO NACIONAL DE ESTADÍSTICA E INFORMÁTICA. *ENDES 2025: indicadores de resultados de los programas presupuestales* [en línea]. Lima: INEI, 2026 [consulta: 26 noviembre 2026]. Disponible en: https://proyectos.inei.gob.pe/endes/2025/ppr/Informe_Indicadores_de_Resultados_de_los_Programas_Presupuestales_ENDES_2025.pdf
 
@@ -2767,29 +2964,29 @@ Lista numerada en el orden de la primera cita en el texto, según la norma ISO 6
 
 [11] UNIVERSIDAD CONTINENTAL. *Guías de trabajo de las semanas 1 a 15. Procesos de Software (ASUC01702)* [material del curso]. Huancayo: Universidad Continental, 2026.
 
-[12] SOMMERVILLE, Ian. *Software engineering*. 10.ª ed. Boston: Pearson, 2016.
+[12] SOMMERVILLE, I. *Software engineering*. 10.ª ed. Boston: Pearson, 2016.
 
-[13] IEEE COMPUTER SOCIETY. *Guide to the Software Engineering Body of Knowledge (SWEBOK Guide)*. Versión 3.0. BOURQUE, Pierre y FAIRLEY, Richard E. (eds.). Los Alamitos, CA: IEEE Computer Society, 2014.
+[13] IEEE COMPUTER SOCIETY. *Guide to the Software Engineering Body of Knowledge (SWEBOK Guide)*. Versión 3.0. BOURQUE, P. y FAIRLEY, R. (eds.). Los Alamitos, CA: IEEE Computer Society, 2014.
 
-[14] PRESSMAN, Roger S. y MAXIM, Bruce R. *Ingeniería de software: un enfoque práctico*. 9.ª ed. Ciudad de México: McGraw-Hill, 2021.
+[14] PRESSMAN, R. y MAXIM, B. *Ingeniería de software: un enfoque práctico*. 9.ª ed. Ciudad de México: McGraw-Hill, 2021.
 
-[15] O’REGAN, Gerard. *Concise guide to software engineering: from fundamentals to application methods*. Cham: Springer, 2017. DOI: 10.1007/978-3-319-57750-0.
+[15] O’REGAN, G. *Concise guide to software engineering: from fundamentals to application methods*. Cham: Springer, 2017. DOI: 10.1007/978-3-319-57750-0.
 
-[16] SCHWABER, Ken y SUTHERLAND, Jeff. *The Scrum guide* [en línea]. Scrum.org, 2020 [consulta: 26 noviembre 2026]. Disponible en: https://scrumguides.org/scrum-guide.html
+[16] SCHWABER, K. y SUTHERLAND, J. *The Scrum guide* [en línea]. Scrum.org, 2020 [consulta: 26 noviembre 2026]. Disponible en: https://scrumguides.org/scrum-guide.html
 
-[17] KIM, Gene, HUMBLE, Jez, DEBOIS, Patrick y WILLIS, John. *The DevOps handbook: how to create world-class agility, reliability, and security in technology organizations*. Portland, OR: IT Revolution Press, 2016.
+[17] KIM, G., HUMBLE, J., DEBOIS, P. y WILLIS, J. *The DevOps handbook: how to create world-class agility, reliability, and security in technology organizations*. Portland, OR: IT Revolution Press, 2016.
 
 [18] INTERNATIONAL ORGANIZATION FOR STANDARDIZATION. *ISO/IEC/IEEE 12207:2017. Systems and software engineering: software life cycle processes*. Ginebra: ISO, 2017.
 
 [19] UNIVERSIDAD CONTINENTAL. *Roles claves del equipo de proyecto. Procesos de Software (ASUC01702)* [material complementario del curso]. Huancayo: Universidad Continental, 2026.
 
-[20] COCKBURN, Alistair. *Hexagonal architecture* [en línea]. 2005 [consulta: 26 noviembre 2026]. Disponible en: https://alistair.cockburn.us/hexagonal-architecture/
+[20] COCKBURN, A. *Hexagonal architecture* [en línea]. 2005 [consulta: 26 noviembre 2026]. Disponible en: https://alistair.cockburn.us/hexagonal-architecture/
 
-[21] BASILI, Victor R., CALDIERA, Gianluigi y ROMBACH, H. Dieter. The goal question metric approach. En: MARCINIAK, John J. (ed.). *Encyclopedia of software engineering*. Nueva York: John Wiley & Sons, 1994, pp. 528-532.
+[21] BASILI, V., CALDIERA, G. y ROMBACH, H. The goal question metric approach. En: MARCINIAK, J. (ed.). *Encyclopedia of software engineering*. Nueva York: John Wiley & Sons, 1994, pp. 528-532.
 
-[22] GRADY, Robert B. y CASWELL, Deborah L. *Software metrics: establishing a company-wide program*. Englewood Cliffs, NJ: Prentice Hall, 1987.
+[22] GRADY, R. y CASWELL, D. *Software metrics: establishing a company-wide program*. Englewood Cliffs, NJ: Prentice Hall, 1987.
 
-[23] LARMAN, Craig. *UML y patrones: una introducción al análisis y diseño orientado a objetos y al proceso unificado*. 2.ª ed. Madrid: Prentice Hall, 2003.
+[23] LARMAN, C. *UML y patrones: una introducción al análisis y diseño orientado a objetos y al proceso unificado*. 2.ª ed. Madrid: Prentice Hall, 2003.
 
 [24] WORLD WIDE WEB CONSORTIUM. *Web Content Accessibility Guidelines (WCAG) 2.1* [en línea]. W3C, 2018 [consulta: 26 noviembre 2026]. Disponible en: https://www.w3.org/TR/WCAG21/
 
@@ -2797,17 +2994,17 @@ Lista numerada en el orden de la primera cita en el texto, según la norma ISO 6
 
 [26] CMMI INSTITUTE. *CMMI for Development, Version 2.0*. Pittsburgh, PA: CMMI Institute, 2018.
 
-[27] BLANCO-LLANO, Javier y RODRÍGUEZ-HERNÁNDEZ, Aida. Revisión, verificación y validación en un proceso de desarrollo de software. *Ingeniería Industrial* [en línea]. 2011, vol. 32, n.° 1, pp. 28-36 [consulta: 26 noviembre 2026]. ISSN: 1815-5936. Disponible en: http://www.redalyc.org/articulo.oa?id=360433575005
+[27] BLANCO, J. y RODRÍGUEZ, A. Revisión, verificación y validación en un proceso de desarrollo de software. *Ingeniería Industrial* [en línea]. 2011, vol. 32, n.° 1, pp. 28-36 [consulta: 26 noviembre 2026]. ISSN: 1815-5936. Disponible en: http://www.redalyc.org/articulo.oa?id=360433575005
 
-[28] TORRES SAUMETH, Katherine, RUIZ AFANADOR, Tatiana, SOLÍS OSPINO, Lesfty y MARTÍNEZ BARRAZA, Fanny. Una mirada hacia los modelos de gestión de calidad. *Investigium IRE: Ciencias Sociales y Humanas*, 2013, vol. 4, n.° 1, pp. 216-233. ISSN: 2216-1473.
+[28] TORRES, K., RUIZ, T., SOLÍS, L. y MARTÍNEZ, F. Una mirada hacia los modelos de gestión de calidad. *Investigium IRE: Ciencias Sociales y Humanas*, 2013, vol. 4, n.° 1, pp. 216-233. ISSN: 2216-1473.
 
 [29] IEEE COMPUTER SOCIETY. *ISO/IEC/IEEE 828:2012. Systems and software engineering — Configuration management in systems and software engineering*. Nueva York: IEEE, 2012. DOI: https://doi.org/10.1109/IEEESTD.2012.6170935.
 
-[30] CHACON, Scott y STRAUB, Ben. *Pro Git*. 2.ª ed. Nueva York: Apress, 2014. DOI: https://doi.org/10.1007/978-1-4842-0076-6. Disponible en: https://git-scm.com/book/en/v2
+[30] CHACON, S. y STRAUB, B. *Pro Git*. 2.ª ed. Nueva York: Apress, 2014. DOI: https://doi.org/10.1007/978-1-4842-0076-6. Disponible en: https://git-scm.com/book/en/v2
 
-[31] DRIESSEN, Vincent. *A successful Git branching model* [en línea]. nvie.com, 2010 [consulta: 26 noviembre 2026]. Disponible en: https://nvie.com/posts/a-successful-git-branching-model/
+[31] DRIESSEN, V. *A successful Git branching model* [en línea]. nvie.com, 2010 [consulta: 26 noviembre 2026]. Disponible en: https://nvie.com/posts/a-successful-git-branching-model/
 
-[32] PRESTON-WERNER, Tom. *Semantic Versioning 2.0.0* [en línea]. semver.org, 2013 [consulta: 26 noviembre 2026]. Disponible en: https://semver.org/spec/v2.0.0.html
+[32] PRESTON-WERNER, T. *Semantic Versioning 2.0.0* [en línea]. semver.org, 2013 [consulta: 26 noviembre 2026]. Disponible en: https://semver.org/spec/v2.0.0.html
 
 ---
 
@@ -2824,7 +3021,7 @@ El repositorio del proyecto contiene el código fuente, la historia completa de 
   - `develop`: Línea base de integración continua activa.
 * **Etiqueta Consolidada de Evaluación:** `v4.0.1` (Hotfix de rendimiento y arquitectura hexagonal probada).
 * **Documentos complementarios (PDF en GitHub):**
-  - Informe de ingeniería inversa del software (Anexo F): <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf>
+  - Informe de ingeniería inversa del software (sección 3.4.3.2; PDF completo, Anexo F): <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf>
   - Vinculación con el VIII Congreso Internacional de Ingeniería y Arquitectura (sección 3.4.5 y Anexo E): <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/anexos/Anexo-A4-Vinculacion-VIII-Congreso.pdf>
   - Arquitectura del software (hexagonal y C4): <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/anexos/Anexo-A1-Arquitectura-del-software.pdf>
   - Conexión con la base de datos (SQLAlchemy y PostgreSQL/Supabase): <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/anexos/Anexo-A2-Conexion-con-la-base-de-datos.pdf>
@@ -2832,19 +3029,19 @@ El repositorio del proyecto contiene el código fuente, la historia completa de 
 
 ![Etiquetas semánticas y releases en GitHub.](../semana-13/img/C11_releases.jpg)
 
-**Figura 131.** Etiquetas semánticas del repositorio en GitHub: `v1.0-PMV`, `v1.5.0-inc2-avance`, `v2.0-Inc2`, `v3.0-Inc3`, `v4.0-Inc4` y `v4.0.1`.
+**Figura 134.** Etiquetas semánticas del repositorio en GitHub: `v1.0-PMV`, `v1.5.0-inc2-avance`, `v2.0-Inc2`, `v3.0-Inc3`, `v4.0-Inc4` y `v4.0.1`.
 
 ![Pull Requests cerradas en el repositorio.](../semana-11/evidencias/github/GH_prs_cerradas.png)
 
-**Figura 132.** Historial de *Pull Requests* cerradas en GitHub demostrando la integración continua mediante ramas de características.
+**Figura 135.** Historial de *Pull Requests* cerradas en GitHub demostrando la integración continua mediante ramas de características.
 
 ![Página de Releases con notas y artefactos.](../semana-13/laboratorio-scm/evidencias/web_a5_releases.png)
 
-**Figura 133.** Catálogo oficial de *GitHub Releases* documentando notas de versión y artefactos adjuntos.
+**Figura 136.** Catálogo oficial de *GitHub Releases* documentando notas de versión y artefactos adjuntos.
 
 ![Flujo de CI/CD en GitHub Actions.](../semana-10/evidencias/github/GH_ci_workflow.png)
 
-**Figura 134.** Definición del pipeline automatizado de construcción y pruebas en `.github/workflows/ci.yml`.
+**Figura 137.** Definición del pipeline automatizado de construcción y pruebas en `.github/workflows/ci.yml`.
 
 ### ANEXO B: Enlace del Video Demostrativo del Software en Ejecución
 
@@ -2858,7 +3055,7 @@ El repositorio del proyecto contiene el código fuente, la historia completa de 
 
 **Duración total:** 04 minutos 35 segundos. **Archivo:** `Porras-Auqui-Huamani-video-unidad-IV.mp4` (1920×1080, H.264). **Formato:** grabación de pantalla con rótulos y voz en off del equipo; el software se muestra en producción (Render) y la gestión de configuración, en las páginas públicas del repositorio en GitHub. Se genera de forma reproducible con `entregables/semana-15/video/grabar_video_scm.py`; los tiempos salen de `tiempos_escenas.json`.
 
-**Tabla 50.** Guion técnico y narrativo del video de la Unidad IV.
+**Tabla 60.** Guion técnico y narrativo del video de la Unidad IV.
 
 | Tiempo | Escena / pantalla mostrada | Locución / explicación técnica | Criterio o requisito verificado |
 | :---: | --- | --- | --- |
@@ -2870,7 +3067,7 @@ El repositorio del proyecto contiene el código fuente, la historia completa de 
 | **01:23 - 02:07** | GitHub Issues: lista de RFC, RFC #18 y plantilla `change_request.md` | «Todo cambio empieza como una solicitud formal en Issues, con módulo afectado, impacto, riesgo y criterios de aceptación. El Leader la evalúa con una etiqueta: la #18 está aprobada.» | 3.4.1 Administración del cambio (RFC) |
 | **02:07 - 02:47** | PR #36 aprobada y lista de pull requests | «El cambio entra por pull request con la plantilla de Definición de Terminado. Desde que activamos el ruleset, main y develop exigen la aprobación de un par: la #36 la aprobó el Leader.» | 3.4.1 Code review y protección de ramas |
 | **02:47 - 03:23** | Ramas `main` y `develop`; PR #31 de release; etiquetas | «Aplicamos GitFlow: el trabajo se integra en develop y llega a main con una release. Cada incremento tiene una etiqueta semántica, de v1.0-PMV a v4.0.1.» | 3.4.2 GitFlow y SemVer |
-| **03:23 - 03:40** | Release `v4.0.1` con artefacto | «La release 4.0.1 documenta el parche de rendimiento y adjunta el reporte de calidad del CI: 690 pruebas y 99,46 % de cobertura.» | 3.4.2 GitHub Releases |
+| **03:23 - 03:40** | Release `v4.0.1` con artefacto | «La release 4.0.1 documenta el parche de rendimiento y adjunta el reporte de calidad del CI: 690 pruebas y 99,46 % de cobertura de líneas.» (cifras de `v4.0.1`, 09/11/2026; `v4.0-Inc4` tuvo 660 pruebas y 99,79 %) | 3.4.2 GitHub Releases |
 | **03:40 - 04:26** | GitHub Actions: ejecuciones, PR #29 en rojo y luego en verde, `ci.yml` | «Cada pull request dispara el pipeline: Ruff, pruebas y la imagen Docker. En la #29 el pipeline bloqueó un error de formato hasta corregirlo. El filtro de rutas evita ejecutarlo cuando solo cambian documentos.» | 3.4.3 Construcción del sistema y CI/CD |
 | **04:26 - 04:35** | Cierre: cadena de trazabilidad | «Así, cada versión desplegada se puede rastrear hasta la solicitud de cambio que la originó.» | Matriz de trazabilidad SCM |
 
@@ -2878,68 +3075,59 @@ El repositorio del proyecto contiene el código fuente, la historia completa de 
 
 Cada número de la lista de referencias figura en el texto al menos una vez y cada cita del texto figura en la lista. La columna «Origen» distingue las siete investigaciones del estado del arte, las referencias de la plantilla del curso, las lecturas de la semana 13, las normas y guías de SCM, y las agregadas por el proyecto.
 
-**Tabla 51.** Cotejo de referencias: número, fuente, origen y secciones donde se cita.
+**Tabla 61.** Cotejo de referencias: número, fuente, origen y secciones donde se cita.
 
 | N.° | Fuente abreviada | Origen | Secciones donde se cita |
 | :---: | --- | --- | :---: |
-| [1] | Nunkesser (2022) | 7 Antecedentes (Scopus) | 1.1 |
-| [2] | Heeager y Nielsen (2020) | 7 Antecedentes (Springer) | 1.1 |
-| [3] | Chaabane et al. (2019) | 7 Antecedentes (ScienceDirect) | 1.1 |
-| [4] | Marandi et al. (2023) | 7 Antecedentes (IEEE Xplore) | 1.1 |
-| [5] | Cuadros López et al. (2016) | 7 Antecedentes (Redalyc) | 1.1 |
-| [6] | Santos et al. (2022) | 7 Antecedentes (ACM DL) | 1.1 |
-| [7] | Westgard et al. (2019) | 7 Antecedentes (PubMed) | 1.1 |
+| [1] | NUNKESSER, R. (2022) | 7 Antecedentes (Scopus) | 1.1 |
+| [2] | HEEAGER, L. y NIELSEN, P. (2020) | 7 Antecedentes (Springer) | 1.1 |
+| [3] | CHAABANE, M. et al. (2019) | 7 Antecedentes (ScienceDirect) | 1.1 |
+| [4] | MARANDI, M. et al. (2023) | 7 Antecedentes (IEEE Xplore) | 1.1 |
+| [5] | CUADROS, Á. et al. (2016) | 7 Antecedentes (Redalyc) | 1.1 |
+| [6] | SANTOS, J. et al. (2022) | 7 Antecedentes (ACM DL) | 1.1 |
+| [7] | WESTGARD, C. et al. (2019) | 7 Antecedentes (PubMed) | 1.1 |
 | [8] | INEI (2026) — ENDES 2025 | Proyecto | 1.1 |
 | [9] | MINSA (2024) — NTS 213-2024 | Proyecto | 1.1 |
 | [10] | DIRESA Junín (2024) — Dataset HIS | Proyecto | 1.2 |
 | [11] | Universidad Continental (2026), guías | Proyecto | 2.1, 2.2 |
-| [12] | Sommerville (2016) | Plantilla / SCM | 2.1, 2.2, 2.6 |
+| [12] | SOMMERVILLE, I. (2016) | Plantilla / SCM | 2.1, 2.2, 2.6 |
 | [13] | IEEE Computer Society (2014) — SWEBOK | Proyecto | 2.2 |
-| [14] | Pressman y Maxim (2021) | Plantilla | 2.2 |
-| [15] | O’Regan (2017) | Plantilla | 2.2, 2.5 |
-| [16] | Schwaber y Sutherland (2020) — Scrum Guide | Proyecto | 2.2 |
-| [17] | Kim et al. (2016) — DevOps Handbook | Proyecto | 2.2 |
+| [14] | PRESSMAN, R. y MAXIM, B. (2021) | Plantilla | 2.2 |
+| [15] | O’REGAN, G. (2017) | Plantilla | 2.2, 2.5 |
+| [16] | SCHWABER, K. y SUTHERLAND, J. (2020) — Scrum Guide | Proyecto | 2.2 |
+| [17] | KIM, G. et al. (2016) — DevOps Handbook | Proyecto | 2.2 |
 | [18] | ISO/IEC/IEEE 12207:2017 | Proyecto | 2.3, 3.2.1 |
 | [19] | Universidad Continental (2026), roles | Proyecto | 2.3 |
-| [20] | Cockburn (2005) — Arquitectura Hexagonal | Proyecto | 2.4 |
-| [21] | Basili, Caldiera y Rombach (1994) — GQM | Proyecto | 2.5, 3.3.1 |
-| [22] | Grady y Caswell (1987) — FURPS | Proyecto | 2.5 |
-| [23] | Larman (2003) — UML y Patrones | Proyecto | 2.5 |
+| [20] | COCKBURN, A. (2005) — Arquitectura Hexagonal | Proyecto | 2.4 |
+| [21] | BASILI, V., CALDIERA, G. y ROMBACH, H. (1994) — GQM | Proyecto | 2.5, 3.3.1 |
+| [22] | GRADY, R. y CASWELL, D. (1987) — FURPS | Proyecto | 2.5 |
+| [23] | LARMAN, C. (2003) — UML y Patrones | Proyecto | 2.5 |
 | [24] | W3C (2018) — WCAG 2.1 | Proyecto | 2.5, 3.3.2 |
 | [25] | OWASP Foundation (2025) — Top 10 | Plantilla | 2.5, 3.3.2 |
 | [26] | CMMI Institute (2018) — CMMI-DEV 2.0 | Plantilla | 2.5, 3.3.3 |
-| [27] | Blanco-Llano y Rodríguez-Hernández (2011) | Lectura S13 | 2.5, 4.2 |
-| [28] | Torres Saumeth et al. (2013) — PHVA | Lectura S13 | 2.5, 4.2 |
+| [27] | BLANCO, J. y RODRÍGUEZ, A. (2011) | Lectura S13 | 2.5 |
+| [28] | TORRES, K. et al. (2013) — PHVA | Lectura S13 | 2.5 |
 | [29] | ISO/IEC/IEEE 828:2012 — SCM Standard | Referencia SCM | 2.6 |
-| [30] | Chacon y Straub (2014) — Pro Git | Referencia SCM | 2.6 |
-| [31] | Driessen (2010) — GitFlow Model | Referencia SCM | 2.6 |
-| [32] | Preston-Werner (2013) — SemVer 2.0.0 | Referencia SCM | 2.6 |
+| [30] | CHACON, S. y STRAUB, B. (2014) — Pro Git | Referencia SCM | 2.6 |
+| [31] | DRIESSEN, V. (2010) — GitFlow Model | Referencia SCM | 2.6 |
+| [32] | PRESTON-WERNER, T. (2013) — SemVer 2.0.0 | Referencia SCM | 2.6 |
 
 ### ANEXO E: Participación en el VIII Congreso Internacional de Ingeniería y Arquitectura
 
-El equipo siguió las ponencias del VIII Congreso Internacional de Ingeniería y Arquitectura de la Universidad Continental. Su vinculación con las unidades del sílabo y con la gestión de configuración del proyecto se desarrolla en la sección 3.4.5 (Tablas 48 y 49).
+El equipo siguió las ponencias del VIII Congreso Internacional de Ingeniería y Arquitectura de la Universidad Continental. Su vinculación con las unidades del sílabo y con la gestión de configuración del proyecto se desarrolla en la sección 3.4.5 (Tablas 58 y 59).
 
 ![Participación de un integrante del equipo en la transmisión del VIII Congreso Internacional.](img/congreso_participacion.jpg)
 
-**Figura 135.** Participación de un integrante del equipo en la transmisión del VIII Congreso Internacional de Ingeniería y Arquitectura.
+**Figura 138.** Participación de un integrante del equipo en la transmisión del VIII Congreso Internacional de Ingeniería y Arquitectura.
 
-### ANEXO F: Informe de ingeniería inversa del software
+### ANEXO F: Informe de ingeniería inversa del software (PDF completo)
 
-Como complemento de la Unidad IV se recuperó la estructura real del producto a partir del código fuente (`pmv_fastapi/app`, commit `b5b1c26`; versión declarada en el código `4.0.0-inc4`, publicada con el parche `v4.0.1`). La guía del taller S14 propone SciTools Understand. No se dispuso de licencia, así que se usó un analizador propio basado en el módulo `ast` de Python, que produce las mismas vistas: métricas, dependencias, clases, funciones y arquitectura. El informe completo, el script y las métricas en CSV y JSON están en `entregables/semana-15/ingenieria_inversa/`. El PDF se entrega como complemento: `Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf`.
+El contenido de este informe está en el cuerpo, en la sección 3.4.3.2. El informe completo, con las mismas tablas, se entrega también en PDF: [Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf](../../exportados/semana-15/Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf) (`exportados/semana-15/Porras-Auqui-Huamani-informe-ingenieria-inversa.pdf`).
 
-**Tabla 52.** Métricas de tamaño y complejidad por capa de la arquitectura hexagonal (`pmv_fastapi/app`).
+### ANEXO G: Póster científico del proyecto
 
-| Capa | Archivos | Líneas de código | Clases | Funciones y métodos | Complejidad ciclomática media / máxima |
-| --- | ---: | ---: | ---: | ---: | --- |
-| domain | 30 | 2018 | 86 | 101 | 4,83 / 17 |
-| ports | 26 | 240 | 29 | 87 | 1,00 / 1 |
-| application | 14 | 1394 | 14 | 94 | 3,97 / 16 |
-| adapters | 18 | 2740 | 74 | 212 | 2,57 / 12 |
-| main | 2 | 136 | 1 | 6 | 4,00 / 10 |
-| **Total** | **90** | **6528** | **204** | **500** | **3,03 / 17** |
+Póster científico A1 del proyecto «Anemia Junín», con el problema y sus datos, los métodos, los resultados por unidad, la discusión y las conclusiones. Se entrega también en PDF: [poster-anemia-junin.pdf](../../exportados/semana-15/poster-anemia-junin.pdf) (`exportados/semana-15/poster-anemia-junin.pdf`; en GitHub: <https://github.com/woshtsu/ProcesosSoftwareAnemia/blob/main/exportados/semana-15/poster-anemia-junin.pdf>).
 
-El análisis de dependencias confirma la regla hexagonal: `domain`, `ports` y `application` no importan frameworks ni adaptadores (0 violaciones). FastAPI, SQLAlchemy, Pydantic y httpx solo aparecen en `adapters` y `main`. 428 de las 500 funciones tienen complejidad menor o igual a 5; las más complejas (17) están en `domain/service/notificaciones.py` y son candidatas a refactorización.
+![Póster científico A1 del proyecto Anemia Junín.](../../exportados/semana-15/poster-anemia-junin.png)
 
-![Dependencias entre paquetes de pmv_fastapi/app.](ingenieria_inversa/img/dependencias_paquetes.svg)
-
-**Figura 136.** Dependencias entre paquetes de `pmv_fastapi/app` recuperadas por ingeniería inversa (número de importaciones entre paquetes).
+**Figura 139.** Póster científico A1 «Anemia Junín: sistema inteligente para la detección temprana y el seguimiento de la anemia infantil en zonas rurales de Junín» (Porras, Auqui y Huamani, 2026-20). Archivo: `exportados/semana-15/poster-anemia-junin.png`.
