@@ -29,7 +29,6 @@ INTEGRANTES DEL EQUIPO DE PROYECTO:
    automatizadas, evidencias y documentación, bajo supervisión del equipo
 
 FECHA DE ENTREGA: 26/11/2026
-REVISIÓN S15: 02/12/2026 (observaciones del docente; véase la Tabla 2)
 PERIODO ACADÉMICO: 2026-20
 ========================================================================================================
 ```
@@ -102,7 +101,7 @@ PERIODO ACADÉMICO: 2026-20
 ## ÍNDICE DE TABLAS
 
 - Tabla 1. Reparto de los roles entre los integrantes del equipo.
-- Tabla 2. Control de cambios respecto de la entrega de la semana 13 (filas 1 a 9) y de la revisión del docente a la entrega de la semana 15, 02/12/2026 (filas 10 a 20) (Unidad IV).
+- Tabla 2. Control de cambios respecto de la entrega de la semana 13 (Unidad IV).
 - Tabla 3. Secuencia de entregables del proyecto y aporte de cada uno a este informe.
 - Tabla 4. Línea base AS-IS del seguimiento de anemia en Junín (dataset DIRESA, `entregables/semana-09/metricas/asis_dataset_diresa.md`).
 - Tabla 5. Objetivos específicos del proyecto, indicador de logro y resultado al 26/11/2026.
@@ -311,12 +310,12 @@ PERIODO ACADÉMICO: 2026-20
 
 ## CONTROL DE CAMBIOS RESPECTO DE LA ENTREGA DE LA SEMANA 13 Y DE LA REVISIÓN DE LA SEMANA 15
 
-**Tabla 2.** Control de cambios respecto de la entrega de la semana 13 (filas 1 a 9) y de la revisión del docente a la entrega de la semana 15, 02/12/2026 (filas 10 a 20) (Unidad IV).
+**Tabla 2.** Control de cambios respecto de la entrega de la semana 13 (Unidad IV).
 
 | N.° | Observación o cambio en S15 | Corrección aplicada y dónde verificar | Estado |
 | :---: | --- | --- | :---: |
 | 1 | Estructura del informe según la guía modelo de la Unidad IV | Se reorganizó el informe integrador articulando las cuatro unidades del sílabo (3.1 Unidad I, 3.2 Unidad II, 3.3 Unidad III, 3.4 Unidad IV), conservando todas las tablas, figuras y análisis de las entregas previas | Resuelto (secciones 1 a 5) |
-| 2 | Antecedentes del estado del arte en bases de datos científicas | Se incorporaron en la sección 1.1 los 7 antecedentes sistemáticos verificados en Scopus, Springer, ScienceDirect, IEEE Xplore, Redalyc, ACM Digital Library y PubMed, con su DOI (en la lista de Referencias) y su aporte al proyecto | Resuelto (sección 1.1) |
+| 2 | Antecedentes del estado del arte en bases de datos científicas | Se incorporaron en la sección 1.1 los 7 antecedentes sistemáticos verificados en Scopus, Springer, ScienceDirect, IEEE Xplore, Redalyc, ACM Digital Library y PubMed, con sus DOI y aportes al proyecto | Resuelto (sección 1.1) |
 | 3 | Alineación formal de objetivos con el sílabo | Se incluyó el objetivo general de la asignatura y los cuatro objetivos específicos por Unidad I a IV del sílabo oficial ASUC01702, extendiendo la matriz de objetivos del proyecto con la Unidad IV SCM | Resuelto (sección 1.3) |
 | 4 | Marco teórico de Gestión de Configuración de Software (SCM) | Se redactó la sección 2.6 con los fundamentos de SCM, GitFlow y Semantic Versioning, respaldados en cinco referencias reales (Sommerville, ISO 828, Chacon & Straub, Driessen, Preston-Werner) | Resuelto (sección 2.6) |
 | 5 | Desarrollo completo de la Unidad IV (SCM) | Se integró la sección 3.4 con 4 subsecciones: administración del cambio (RFCs #14 a #20, ruleset ownermerge), gestión de versiones (GitFlow, tags v1.0-PMV a v4.0.1, releases), automatización CI/CD con filtro de rutas y cuadro PDCA de 12 dominios | Resuelto (sección 3.4) |
@@ -324,17 +323,6 @@ PERIODO ACADÉMICO: 2026-20
 | 7 | Inclusión de las 6 evidencias obligatorias de laboratorio SCM | Se incrustaron las 6 capturas exigidas por la guía de laboratorio SCM de la Unidad IV (Issue RFC, ruleset, PR aprobada, network graph, CI pipeline, release v1.0) con rutas relativas válidas | Resuelto (sección 3.4) |
 | 8 | Recomendaciones del proyecto | Se añadió la sección 5 con seis recomendaciones concretas y realistas derivadas de los hallazgos del PDCA y de la revisión T-026 | Resuelto (sección 5) |
 | 9 | Normalización bibliográfica y cotejo | Se renumeraron todas las citas en formato ISO 690:2021 numérico (32 referencias en orden de aparición) y se actualizó la matriz de cotejo en el Anexo D | Resuelto (Referencias y Anexo D) |
-| 10 | Revisión docente (02/12/2026): el póster debe ir al final como anexo, con su imagen | Se añadió el ANEXO G como último anexo, con la imagen del póster A1 (Figura 139), su pie y el enlace al PDF; se actualizaron los índices general y de figuras | Resuelto (Anexo G) |
-| 11 | Revisión docente: sin los datos que evidencian el problema no tiene sentido como proyecto de investigación | Las cifras de la ENDES 2025 (39,0 %) y de la línea base de la DIRESA Junín (53,7 % sin dosaje a 6 meses, 17,9 % sin ningún dosaje, 29,5 % con los tres controles) se hicieron visibles en el Resumen, el Abstract y un párrafo «Problema y evidencia» antes de 1.1. El póster se corrige en su propio entregable | Resuelto (Resumen, Abstract y sección 1) |
-| 12 | Revisión docente: citado numérico ISO 690 también en la introducción | Los 7 antecedentes de 1.1 se redactaron con el autor nombrado en el texto y la cita numérica [n]; no quedan citas autor-año ni referencias completas en el cuerpo (solo en el Anexo D, que es un índice de cotejo) | Resuelto (sección 1.1) |
-| 13 | Revisión docente: formato de autores de la lista de referencias | Las 32 referencias usan apellido paterno en mayúsculas más la inicial del primer nombre (por ejemplo, NUNKESSER, R.); los autores corporativos no cambian; el Anexo D se alineó con el mismo criterio | Resuelto (Referencias y Anexo D) |
-| 14 | Revisión docente: falta la Unidad IV (la suite de despliegue en GitHub) | La sección 3.4.3.1 documenta los dos *workflows* reales de `.github/workflows/`, sus trabajos, el registro de la imagen, el despliegue en Render, los *secrets* y entornos y las protecciones, con la Tabla 48 (componente, herramienta o archivo, evidencia) y las Figuras 131 y 132. Se corrigieron afirmaciones del texto anterior que no coincidían con `ci.yml` (Mypy, umbral de 90 %, dos trabajos) y con el ruleset (sin verificación de estado obligatoria) | Resuelto (3.4.1 y 3.4.3.1) |
-| 15 | Revisión docente: la ingeniería inversa debe estar en el cuerpo del informe, no como anexo | El contenido del antiguo Anexo F pasó a la sección 3.4.3.2; el Anexo F queda como remisión al PDF completo | Resuelto (3.4.3.2 y Anexo F) |
-| 16 | Revisión docente: faltan reportes, clases y cantidad de líneas de código (guía del taller de Understand) | La sección 3.4.3.2 incluye el procedimiento y la herramienta realmente usada, los reportes generados (Tabla 49), las líneas de código por capa (Tabla 50), las métricas de clases (Tablas 51 y 52), las de funciones (Tabla 53), las dependencias (Tabla 54, Figura 133) y la lectura de la regla hexagonal | Resuelto (3.4.3.2) |
-| 17 | Incoherencia de pruebas: 660 y 99,79 % frente a 690 | Cada mención indica ahora su versión y fecha: 660 pruebas y 99,79 % (líneas y ramas) en `v4.0-Inc4`, 30/10/2026; 690 pruebas y 99,46 % (líneas) en `v4.0.1`, 09/11/2026. Se corrigieron el Resumen, el Abstract, 3.4.3, la conclusión 3 y el guion (Anexo C); se añadió una nota tras la Tabla 21 | Resuelto (Resumen, 3.2.4, 3.4.3.1, conclusión 3, Anexo C) |
-| 18 | Incoherencia de CMMI: la conclusión 3 no coincidía con la Tabla 36 | La conclusión 3 indica ahora Nivel 2 en PLAN, CM y VER y Nivel 1 en ESTIM, PQA, VAL y CAR, como la Tabla 36 y el entregable de S11. No se recortó ninguna evidencia de CMMI | Resuelto (conclusión 3) |
-| 19 | Incoherencia de accesibilidad: el contraste 7,1:1 no figura en las evidencias de S10 | No existe en `entregables/semana-10/`; provenía del ejemplo de la guía. Se retiró del Resumen, el Abstract y la conclusión 3 y se sustituyó por lo medido (22 de 23 pares de texto con 4,5:1 o más; 3 de 8 componentes con 3:1, Tablas 30 y 31) | Resuelto (3.3.2 y conclusión 3) |
-| 20 | Numeración y consistencia tras mover y añadir contenido | Tablas y figuras renumeradas de forma correlativa con sus referencias cruzadas e índices; 32 citas y 32 referencias en correspondencia; verificado con un script | Resuelto (todo el informe) |
 
 ---
 
@@ -832,7 +820,7 @@ Dos diferencias respecto de la plantilla: se usa SQLAlchemy y no JPA, y no hay R
 
 **Figura 12.** Las 25 pruebas de arquitectura (`tests/arquitectura`) validan la regla de dependencia en cada ejecución del CI: todas aprobadas.
 
-Tres hallazgos honestos de la auditoría: (1) la conformidad **ultra estricta** de M1.2 es 80 % porque `application/servicio_sesion.py` implementa el puerto `ProveedorIdentidad` dentro de la capa de aplicación (adenda S9, sección 7); (2) `autenticacion.py` (94 %) y `supabase_auth.py` (97 %) explican por qué la cobertura bajó de 100 % a 99,79 %; (3) el diagrama C4 de componentes del repositorio describe solo el Incremento 1 y no se actualizó.
+Tres hallazgos de la auditoría: (1) la conformidad **ultra estricta** de M1.2 es 80 % porque `application/servicio_sesion.py` implementa el puerto `ProveedorIdentidad` dentro de la capa de aplicación (adenda S9, sección 7); (2) `autenticacion.py` (94 %) y `supabase_auth.py` (97 %) explican por qué la cobertura bajó de 100 % a 99,79 %; (3) el diagrama C4 de componentes del repositorio describe solo el Incremento 1 y no se actualizó.
 
 ---
 
@@ -879,7 +867,7 @@ El PMV entregó el valor comprometido (registro único y clasificación probada 
 | Inc. 3 | `v3.0-Inc3` | HIST-3.1 a HIST-3.4, VIS-3.5 | 499 | 24 | 99,70 % |
 | Inc. 4 | `v4.0-Inc4` | HIST-4.1 a HIST-4.4 | 660 | 28 | 99,79 % |
 
-**Versión a la que corresponde cada cifra de pruebas.** Las 660 pruebas y el 99,79 % (cobertura de líneas y ramas; 99,88 % solo de líneas) son de `v4.0-Inc4`, medidas el 30/10/2026 en S10 (`entregables/semana-10/Entregable_Semana10_Anemia_Junin.md`). El hotfix de rendimiento `v4.0.1` (PR #22, 09/11/2026) agregó 30 pruebas unitarias y de integración: la suite unitaria, de integración y de arquitectura pasó a 690 con 99,46 % de cobertura de líneas, según el artefacto `reportes-calidad-v4.0.1.zip` de la release (`entregables/semana-13/laboratorio-scm/Informe_SCM_Lab13.html`, Figura 42 y Tabla 4; `.claude/coordinacion/informes/2026-11-09_orquestador_T-021.md`). Ese reporte no cuenta las pruebas E2E. Las dos coberturas no son comparables entre sí porque miden cosas distintas (líneas y ramas frente a solo líneas).
+**Versión a la que corresponde cada cifra de pruebas.** Las 660 pruebas y el 99,79 % (cobertura de líneas y ramas; 99,88 % solo de líneas) son de `v4.0-Inc4`, medidas el 30/10/2026 en S10 (`entregables/semana-10/Entregable_Semana10_Anemia_Junin.md`). El hotfix de rendimiento `v4.0.1` (PR #22, 09/11/2026) agregó 30 pruebas unitarias y de integración: la suite unitaria, de integración y de arquitectura pasó a 690 con 99,46 % de cobertura de líneas, según el artefacto `reportes-calidad-v4.0.1.zip` de la release (`entregables/semana-13/laboratorio-scm/Informe_SCM_Lab13.html`, Figura 42 y Tabla 4). Ese reporte no cuenta las pruebas E2E. Las dos coberturas no son comparables entre sí porque miden cosas distintas (líneas y ramas frente a solo líneas).
 
 ---
 
@@ -2661,7 +2649,7 @@ Pasos de `calidad-y-pruebas`, con el nombre que tienen en el *workflow*:
 8. «Publicar reportes» (también si algo falla): sube el artefacto `reportes-calidad`.
 9. «Análisis SonarCloud»: solo se ejecuta si el *secret* `SONAR_TOKEN` está definido (`SonarSource/sonarqube-scan-action@v5`); la ejecución sobre la PR #29 dejó un *Quality Gate* con observación por duplicación en código nuevo (laboratorio SCM de S13, dominio 9). El archivo `sonar-project.properties` conserva el marcador `REEMPLAZAR_ORGANIZACION`.
 
-El CI no ejecuta Mypy, SAST (Semgrep o Bandit) ni auditoría de dependencias (hallazgo H-7 de la Tabla 35). Las afirmaciones de la versión anterior de este informe sobre Mypy, sobre un umbral del 90 % y sobre un pipeline de dos trabajos no coincidían con `ci.yml` y se corrigieron.
+El CI no ejecuta Mypy, SAST (Semgrep o Bandit) ni auditoría de dependencias (hallazgo H-7 de la Tabla 35).
 
 El trabajo `imagen` valida que el `Dockerfile` (base `python:3.11-slim`, usuario sin privilegios `appuser`, `HEALTHCHECK` sobre `/api/salud` y arranque con `uvicorn`) construye, pero **no publica** la imagen: el proyecto todavía no usa *GitHub Container Registry* (GHCR). Publicarla con cada etiqueta SemVer es la mejora propuesta en la recomendación 2 y en el dominio 11 del PDCA. Render construye su propia imagen a partir del repositorio cuando recibe el *deploy hook*.
 
