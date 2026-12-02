@@ -111,3 +111,21 @@ Archivo vivo para continuar el trabajo en un chat nuevo. Actualizarlo durante la
 - Verified by Claude: the PDF is 1 page of 594×841 mm; the 2384×3370 PNG has no overflow or empty gaps; the QR decodes with OpenCV to the Drive link of Annex B; no content from green-ai (only its format). Traceability of every figure in `entregables/semana-15/poster/TRAZABILIDAD_POSTER.md`.
 - Inconsistencies in the report found while building the poster (for the chat correcting it): 660 vs 690 tests (Table 21 vs 3.4.3 and conclusion 3); CMMI level 2 in PLAN, CM, VER (Table 36) vs ESTIM, PLAN, CM (conclusion 3); 7.1:1 contrast only in the conclusion.
 - **Next step:** when the final report is ready, re-check each figure in the poster against that version, re-export with `bash entregables/semana-15/poster/render_poster.sh` and verify again.
+
+## T-027 — Correcciones del docente al informe de la Unidad IV (02/12/2026)
+
+- Hecho por un subagente `sonnet` (agy sin créditos) y revisado por Claude.
+- Cambios en `entregables/semana-15/Informe_Unidad_IV_Anemia_Junin.md`:
+  - Póster como Anexo G (Fig. 139).
+  - Párrafo «Problema y evidencia», con ENDES 39,0 % y DIRESA 53,7 %, 17,9 % y 29,5 %, en el Resumen, el Abstract y la Introducción.
+  - Antecedentes de 1.1 con citas numéricas [n].
+  - 32 referencias con formato «APELLIDO, I.».
+  - 3.4.3.1: suite de despliegue en GitHub, Tablas 45 a 48.
+  - 3.4.3.2: ingeniería inversa en el cuerpo, con reportes, clases, funciones y LOC (Tablas 49 a 54, Fig. 133). El Anexo F queda solo como enlace al PDF.
+  - Incoherencias resueltas: 660 pruebas en v4.0-Inc4 y 690 en v4.0.1; CMMI de la conclusión 3 igual a la Tabla 36; se quitó el contraste 7,1:1, que no tenía respaldo.
+  - Corregidas afirmaciones sin respaldo sobre CI, ruleset y OWASP.
+  - Tabla 2 con las filas 10 a 20.
+  - Numeración final: Tablas 1 a 61 y Figuras 1 a 139, correlativas; las 32 citas y referencias se corresponden.
+- Exportados regenerados con `exportar_docx_s15.py`: DOCX de 17,8 MB y PDF de 229 páginas.
+- Póster: la ingeniería inversa remite ahora a 3.4.3.2 y se volvió a exportar en 1 página. `TRAZABILIDAD_POSTER.md` está resincronizada, sin cifras discrepantes.
+- **Siguiente paso:** push de la rama y PR, cuando el usuario lo autorice.
