@@ -129,3 +129,4 @@ Archivo vivo para continuar el trabajo en un chat nuevo. Actualizarlo durante la
 - Exportados regenerados con `exportar_docx_s15.py`: DOCX de 17,8 MB y PDF de 229 páginas.
 - Póster: la ingeniería inversa remite ahora a 3.4.3.2 y se volvió a exportar en 1 página. `TRAZABILIDAD_POSTER.md` está resincronizada, sin cifras discrepantes.
 - **Siguiente paso:** push de la rama y PR, cuando el usuario lo autorice.
+- 02/12/2026: se quitaron del informe las notas de revisión (línea de la portada, filas 10 a 20 de la Tabla 2 y frases sobre la versión anterior), y se generó el guion de locución del video (`entregables/semana-15/video/GUION_LOCUCION_VIDEO_UNIDAD_IV.md`; el video no tiene audio). PR de la rama hacia develop.
